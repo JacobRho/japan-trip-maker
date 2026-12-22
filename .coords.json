@@ -1,0 +1,698 @@
+{
+ "Akihabara": [
+  35.6983,
+  139.7731
+ ],
+ "Tokyo Disney Resort": [
+  35.6297,
+  139.8828
+ ],
+ "Tokyo Tower": [
+  35.6586,
+  139.7456
+ ],
+ "Takeshita Street": [
+  35.6685,
+  139.7054
+ ],
+ "Ginza": [
+  35.6712,
+  139.765
+ ],
+ "Tokyo Imperial Palace": [
+  35.6824,
+  139.7527
+ ],
+ "Meiji Shrine": [
+  35.6761,
+  139.6992
+ ],
+ "Enoshima": [
+  35.2997,
+  139.4803
+ ],
+ "Minato Mirai 21": [
+  35.458,
+  139.632
+ ],
+ "Tsukiji fish market": [
+  35.6614,
+  139.7697
+ ],
+ "Ueno Park": [
+  35.7122,
+  139.7711
+ ],
+ "Kōtoku-in": [
+  35.3169,
+  139.5357
+ ],
+ "Tokyo Metropolitan Government Building": [
+  35.6897,
+  139.6922
+ ],
+ "Sensō-ji": [
+  35.7147,
+  139.7968
+ ],
+ "Zōjō-ji": [
+  35.6575,
+  139.7484
+ ],
+ "Nikkō Tōshō-gū": [
+  36.7581,
+  139.599
+ ],
+ "Tsurugaoka Hachimangū": [
+  35.3247,
+  139.5558
+ ],
+ "Tokyo National Museum": [
+  35.7189,
+  139.7764
+ ],
+ "Sankei-en": [
+  35.4169,
+  139.66
+ ],
+ "Ghibli Museum": [
+  35.6962,
+  139.5704
+ ],
+ "Kappabashi-dori": [
+  35.7144,
+  139.7889
+ ],
+ "Shinjuku Gyo-en": [
+  35.685,
+  139.71
+ ],
+ "Tokyo Skytree": [
+  35.7101,
+  139.8107
+ ],
+ "Hama-rikyū Gardens": [
+  35.66,
+  139.762
+ ],
+ "Hase-dera (Kamakura)": [
+  35.3125,
+  139.5331
+ ],
+ "Omotesandō": [
+  35.6651,
+  139.7125
+ ],
+ "Yokohama Chinatown": [
+  35.4428,
+  139.6459
+ ],
+ "Shimokitazawa": [
+  35.6616,
+  139.6666
+ ],
+ "Shinjuku Golden Gai": [
+  35.6939,
+  139.7047
+ ],
+ "Yokohama Red Brick Warehouse": [
+  35.4522,
+  139.6428
+ ],
+ "Kanda Shrine": [
+  35.7019,
+  139.7678
+ ],
+ "Mori Art Museum": [
+  35.6605,
+  139.7291
+ ],
+ "Hōkoku-ji": [
+  35.32,
+  139.5693
+ ],
+ "Yanaka, Tokyo": [
+  35.7238,
+  139.7684
+ ],
+ "Shibuya Crossing": [
+  35.6595,
+  139.7006
+ ],
+ "Shibuya Scramble Square": [
+  35.6581,
+  139.7014
+ ],
+ "Azabudai Hills": [
+  35.6606,
+  139.7403
+ ],
+ "Kenroku-en": [
+  36.5619,
+  136.6625
+ ],
+ "Matsushima": [
+  38.3667,
+  141.0833
+ ],
+ "Kutchan, Hokkaido": [
+  42.9,
+  140.7667
+ ],
+ "Biei, Hokkaido": [
+  43.5833,
+  142.4667
+ ],
+ "Goryōkaku": [
+  41.7969,
+  140.7569
+ ],
+ "Hirosaki Castle": [
+  40.6069,
+  140.4644
+ ],
+ "Lake Kawaguchi": [
+  35.515,
+  138.7567
+ ],
+ "Fuji-Q Highland": [
+  35.487,
+  138.78
+ ],
+ "Ōwakudani": [
+  35.2419,
+  139.0207
+ ],
+ "Lake Chūzenji": [
+  36.7406,
+  139.4622
+ ],
+ "Kegon Falls": [
+  36.7381,
+  139.5025
+ ],
+ "Mount Yōtei": [
+  42.8267,
+  140.8114
+ ],
+ "Lake Ashi": [
+  35.2097,
+  139.0044
+ ],
+ "Hida Minzoku Mura Folk Village": [
+  36.1322,
+  137.2344
+ ],
+ "Zuigan-ji": [
+  38.3722,
+  141.0596
+ ],
+ "Aoba Castle": [
+  38.2525,
+  140.8562
+ ],
+ "Odori Park": [
+  43.0597,
+  141.3464
+ ],
+ "Sapporo Beer Museum": [
+  43.0715,
+  141.3689
+ ],
+ "Hokkaido Shrine": [
+  43.0542,
+  141.3077
+ ],
+ "Shinhotaka Ropeway": [
+  36.2828,
+  137.5804
+ ],
+ "Rinnō-ji": [
+  36.754,
+  139.603
+ ],
+ "Sannai-Maruyama Site": [
+  40.8103,
+  140.6975
+ ],
+ "Hakone Shrine": [
+  35.2039,
+  139.0256
+ ],
+ "21st Century Museum of Contemporary Art, Kanazawa": [
+  36.5608,
+  136.6581
+ ],
+ "Mount Hakodate": [
+  41.7589,
+  140.7044
+ ],
+ "Takayama Jin'ya": [
+  36.1397,
+  137.2575
+ ],
+ "Gōra Station": [
+  35.2508,
+  139.0482
+ ],
+ "Hakone Open-Air Museum": [
+  35.2447,
+  139.0514
+ ],
+ "Zuihōden": [
+  38.2508,
+  140.8657
+ ],
+ "Aomori Museum of Art": [
+  40.8073,
+  140.7009
+ ],
+ "Mount Moiwa": [
+  43.0225,
+  141.3222
+ ],
+ "D. T. Suzuki Museum": [
+  36.5578,
+  136.6612
+ ],
+ "Oshino Hakkai": [
+  35.4601,
+  138.8329
+ ],
+ "Byōdō-in": [
+  34.8894,
+  135.8078
+ ],
+ "Kinkaku-ji": [
+  35.0395,
+  135.7285
+ ],
+ "Nagoya Castle": [
+  35.1856,
+  136.8986
+ ],
+ "Osaka Castle": [
+  34.6872,
+  135.5258
+ ],
+ "Osaka Aquarium Kaiyukan": [
+  34.6545,
+  135.4289
+ ],
+ "Nijō Castle": [
+  35.0142,
+  135.7475
+ ],
+ "Ise Grand Shrine": [
+  34.455,
+  136.7258
+ ],
+ "Philosopher's Walk": [
+  35.0251,
+  135.7962
+ ],
+ "Ginkaku-ji": [
+  35.0267,
+  135.7983
+ ],
+ "Kiyomizu-dera": [
+  34.995,
+  135.785
+ ],
+ "Magome-juku": [
+  35.5268,
+  137.5681
+ ],
+ "Nanzen-ji": [
+  35.012,
+  135.7944
+ ],
+ "Matsumoto Castle": [
+  36.2389,
+  137.9692
+ ],
+ "Dōtonbori": [
+  34.6687,
+  135.5013
+ ],
+ "Gion": [
+  35.0035,
+  135.7751
+ ],
+ "Umeda Sky Building": [
+  34.7053,
+  135.4897
+ ],
+ "Shinsekai": [
+  34.6522,
+  135.5061
+ ],
+ "Ryōan-ji": [
+  35.0344,
+  135.7183
+ ],
+ "Yasaka Shrine": [
+  35.0036,
+  135.7786
+ ],
+ "Fushimi Inari-taisha": [
+  34.9672,
+  135.7728
+ ],
+ "Zenkō-ji": [
+  36.6617,
+  138.1878
+ ],
+ "Universal Studios Japan": [
+  34.6647,
+  135.4331
+ ],
+ "Ponto-chō": [
+  35.008,
+  135.7711
+ ],
+ "Meoto Iwa": [
+  34.5094,
+  136.7883
+ ],
+ "Tsumago-juku": [
+  35.5753,
+  137.5951
+ ],
+ "Iwatayama Monkey Park": [
+  35.0089,
+  135.6747
+ ],
+ "Tenryū-ji": [
+  35.016,
+  135.6738
+ ],
+ "Togakushi Shrine": [
+  36.7428,
+  138.0853
+ ],
+ "Nipponbashi": [
+  34.6597,
+  135.5058
+ ],
+ "Kamikōchi": [
+  36.247,
+  137.6333
+ ],
+ "Tōfuku-ji": [
+  34.977,
+  135.7741
+ ],
+ "Narai-juku": [
+  35.9653,
+  137.8114
+ ],
+ "Nishiki Market": [
+  35.005,
+  135.7661
+ ],
+ "Kyoto International Manga Museum": [
+  35.0116,
+  135.7592
+ ],
+ "Ōsu Kannon": [
+  35.1598,
+  136.9
+ ],
+ "Toyota Commemorative Museum of Industry and Technology": [
+  35.1832,
+  136.8759
+ ],
+ "Ghibli Park": [
+  35.1725,
+  137.0898
+ ],
+ "Himeji Castle": [
+  34.8394,
+  134.6939
+ ],
+ "Hiroshima Peace Memorial": [
+  34.3956,
+  132.4536
+ ],
+ "Tōdai-ji": [
+  34.6892,
+  135.8397
+ ],
+ "Arima Onsen": [
+  34.7981,
+  135.2475
+ ],
+ "Kasuga-taisha": [
+  34.6814,
+  135.8483
+ ],
+ "Matsue Castle": [
+  35.475,
+  133.0506
+ ],
+ "Kobe Port Tower": [
+  34.6826,
+  135.1867
+ ],
+ "Nachi Falls": [
+  33.672,
+  135.891
+ ],
+ "Kōraku-en": [
+  34.6678,
+  133.935
+ ],
+ "Engyō-ji": [
+  34.8911,
+  134.6581
+ ],
+ "Hiroshima Castle": [
+  34.4028,
+  132.4592
+ ],
+ "Okayama Castle": [
+  34.6652,
+  133.9361
+ ],
+ "Ohara Museum of Art": [
+  34.5962,
+  133.7707
+ ],
+ "Nunobiki Falls": [
+  34.7097,
+  135.1939
+ ],
+ "Sumiyoshi-taisha": [
+  34.6128,
+  135.4929
+ ],
+ "Hiroshima Peace Memorial Museum": [
+  34.3917,
+  132.4519
+ ],
+ "Shitennō-ji": [
+  34.6539,
+  135.5164
+ ],
+ "Shukkei-en": [
+  34.3994,
+  132.4672
+ ],
+ "Senkō-ji (Onomichi)": [
+  34.4109,
+  133.1988
+ ],
+ "Daishō-in": [
+  34.2919,
+  132.3185
+ ],
+ "Mount Misen": [
+  34.2825,
+  132.3156
+ ],
+ "Kitano-chō": [
+  34.6983,
+  135.1903
+ ],
+ "Hōzen-ji": [
+  35.6033,
+  138.4847
+ ],
+ "Nara Park": [
+  34.685,
+  135.85
+ ],
+ "Kongōbu-ji": [
+  34.2141,
+  135.5841
+ ],
+ "Kumano Hongū Taisha": [
+  33.84,
+  135.7739
+ ],
+ "Chichu Art Museum": [
+  34.4498,
+  133.9858
+ ],
+ "Kōko-en": [
+  34.8381,
+  134.6897
+ ],
+ "Isuien Garden": [
+  34.6856,
+  135.8377
+ ],
+ "Hōryū-ji": [
+  34.6144,
+  135.7342
+ ],
+ "Kōsan-ji": [
+  34.3038,
+  133.0903
+ ],
+ "Yunomine Onsen": [
+  33.8289,
+  135.7576
+ ],
+ "Okunoin Cemetery": [
+  34.2175,
+  135.605
+ ],
+ "Dejima": [
+  32.7435,
+  129.873
+ ],
+ "Kumamoto Castle": [
+  32.8061,
+  130.706
+ ],
+ "Takachiho, Miyazaki": [
+  32.7117,
+  131.3078
+ ],
+ "Ibusuki, Kagoshima": [
+  31.2528,
+  130.6331
+ ],
+ "Dōgo Onsen": [
+  33.8519,
+  132.7864
+ ],
+ "Shuri Castle": [
+  26.2169,
+  127.7194
+ ],
+ "Mount Aso": [
+  32.8844,
+  131.1039
+ ],
+ "Sakurajima": [
+  31.5806,
+  130.6581
+ ],
+ "Izumo-taisha": [
+  35.4019,
+  132.6856
+ ],
+ "Hashima Island": [
+  32.6278,
+  129.7383
+ ],
+ "Okinawa Churaumi Aquarium": [
+  26.6944,
+  127.8779
+ ],
+ "Ritsurin Garden": [
+  34.3296,
+  134.044
+ ],
+ "Kotohira-gū": [
+  34.1842,
+  133.8097
+ ],
+ "Dazaifu Tenmangū": [
+  33.5214,
+  130.535
+ ],
+ "Matsuyama Castle (Iyo)": [
+  33.8455,
+  132.7657
+ ],
+ "Mount Inasa": [
+  32.7527,
+  129.8495
+ ],
+ "Glover Garden": [
+  32.7336,
+  129.8692
+ ],
+ "Lake Shinji": [
+  35.45,
+  132.9667
+ ],
+ "Nagasaki Atomic Bomb Museum": [
+  32.7728,
+  129.865
+ ],
+ "Suizen-ji Jōju-en": [
+  32.7911,
+  130.7346
+ ],
+ "Nagasaki Shinchi Chinatown": [
+  32.7419,
+  129.8758
+ ],
+ "Jōmon Sugi": [
+  30.361,
+  130.5319
+ ],
+ "Canal City Hakata": [
+  33.5911,
+  130.4106
+ ],
+ "Amanoiwato Shrine": [
+  32.7344,
+  131.3506
+ ],
+ "Kushida Shrine (Fukuoka)": [
+  33.593,
+  130.4105
+ ],
+ "Ishite-ji": [
+  33.8479,
+  132.7965
+ ],
+ "Shikoku Mura": [
+  34.3456,
+  134.1089
+ ],
+ "Ōhori Park": [
+  33.5859,
+  130.3762
+ ],
+ "Adachi Museum of Art": [
+  35.38,
+  133.1942
+ ],
+ "Hells of Beppu": [
+  33.3161,
+  131.4689
+ ],
+ "Kabira Bay": [
+  24.4461,
+  124.1403
+ ],
+ "Sengan-en": [
+  31.6183,
+  130.5794
+ ],
+ "Taketomi Island": [
+  24.3333,
+  124.0833
+ ],
+ "Iriomote": [
+  24.34,
+  123.81
+ ]
+}

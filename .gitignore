@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.env*
+.dev.vars*
+*.log
+.DS_Store
+
+# downloaded but not used by scripts/build-fonts.mjs
+.font-cache/ZenKakuGothicNew-Medium.ttf
+.font-cache/IBMPlexMono-Regular.ttf

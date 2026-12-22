@@ -1,0 +1,7 @@
+// Cloudflare Pages: serves the files in dist, with no server code behind them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "japan-trip-maker",
+  "compatibility_date": "2026-12-17",
+  "pages_build_output_dir": "./dist"
+}
