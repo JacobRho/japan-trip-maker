@@ -91,7 +91,9 @@ Once people use your copy, their trips are in their browsers and in links they'v
 
 Never put a real trip, booking number or address in this repository.
 
-## Credits
+## Licence and credits
+
+The code is under the [MIT License](LICENSE): use it and change it as you like, and keep the copyright notice. The map data and fonts below keep their own licences.
 
 - Built with a combination of local AI models and Claude. AI can get things wrong, so check anything important before you travel.
 - Map detail is © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the Open Database License.
