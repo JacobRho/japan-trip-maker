@@ -8,6 +8,22 @@ const UA = { "User-Agent": "japan-trip-maker-build/1.0" };
 const cacheFile = join(root, ".coords.json");
 const cache = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
 
+// {rules} at the end of a sentence -> what the planner needs to know
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function rule(t, r, line) {
+  const no = () => { throw new Error(`can't read {${r}} in: ${line}`); };
+  const day = (x) => { const m = /^(\d{1,2}) (\w{3})$/.exec(x), n = m ? MONTHS.indexOf(m[2]) : -1; return n < 0 ? no() : `${String(n + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`; };
+  let m;
+  if ((m = /^(\d{4}-\d\d-\d\d)\.\.(\d{4}-\d\d-\d\d)$/.exec(r)) && m[1] <= m[2]) (t.x ||= []).push([m[1], m[2]]);
+  else if (r === "open daily") t.c = [];
+  else if ((m = /^closed (.+)$/.exec(r))) t.c = m[1].split(" ").map((d) => (DAYS.includes(d) ? DAYS.indexOf(d) : no()));
+  else if ((m = /^open (.+)\.\.(.+)$/.exec(r))) t.o = [day(m[1]), day(m[2])];
+  else if ((m = /^by (\d\d):(\d\d)$/.exec(r))) t.l = +m[1] * 60 + +m[2];
+  else if (r === "early") t.f = 1;
+  else if ((m = /^must for (.+)$/.exec(r))) t.h = m[1].split(" ");
+  else no();
+}
+
 const places = [];
 for (const raw of readFileSync(join(root, "src/data/guide.txt"), "utf8").split(/\r?\n/)) {
   const line = raw.trim();
@@ -16,13 +32,14 @@ for (const raw of readFileSync(join(root, "src/data/guide.txt"), "utf8").split(/
   if (line.startsWith("@")) {
     if (c.length !== 9) throw new Error("bad place line: " + line);
     const [lat, lng] = c[3].split(",").map(Number);
-    places.push({ id: c[0], name: c[1], ja: c[2], lat, lng, region: c[4], scene: c[5], nights: +c[6], trips: c[7].split(" "), about: c[8], things: [] });
+    places.push({ id: c[0], name: c[1], ja: c[2], lat, lng, region: c[4], scene: c[5], nights: +c[6], trips: c[7].split(" ").map((x) => x.replace("+", "")), top: c[7].split(" ").filter((x) => x.endsWith("+")).map((x) => x.slice(0, -1)), about: c[8], things: [] });
   } else {
     if (c.length !== 7) throw new Error("bad thing line: " + line);
-    const flags = /\s([!*\s]+)$/.exec(c[0])?.[1] || "";
-    const t = { t: c[0].replace(/\s[!*\s]+$/, ""), k: c[1], m: +c[2], a: c[3], g: c[4].split(" "), d: c[5] };
-    const shut = /\s*\{(\S+)\.\.(\S+)\}$/.exec(t.d);
-    if (shut) { t.x = [shut[1], shut[2]]; t.d = t.d.slice(0, shut.index); }
+    const flags = /\s([!*+\s]+)$/.exec(c[0])?.[1] || "";
+    const t = { t: c[0].replace(/\s[!*+\s]+$/, ""), k: c[1], m: +c[2], a: c[3], g: c[4].split(" "), d: c[5] };
+    for (let r; (r = /\s*\{([^{}]*)\}$/.exec(t.d)); t.d = t.d.slice(0, r.index)) rule(t, r[1], line);
+    if (/[{}]/.test(t.d)) throw new Error("rules go at the end of the sentence: " + line);
+    if (flags.includes("+")) t.s = 1;
     if (flags.includes("!")) t.b = 1;
     if (flags.includes("*")) t.e = 1;
     if (/^-?[\d.]+,\s*[\d.]+$/.test(c[6])) [t.lat, t.lng] = c[6].split(",").map(Number); else t.w = c[6];
@@ -30,7 +47,7 @@ for (const raw of readFileSync(join(root, "src/data/guide.txt"), "utf8").split(/
   }
 }
 const ids = new Set(places.map((p) => p.id));
-for (const p of places) p.trips = p.trips.filter((x) => ids.has(x));
+for (const p of places) { p.trips = p.trips.filter((x) => ids.has(x)); if (p.top.some((x) => !ids.has(x))) throw new Error("unknown day trip from " + p.id); if (!p.top.length) delete p.top; }
 
 const need = [...new Set(places.flatMap((p) => p.things.map((t) => t.w)).filter((w) => w && !cache[w]))];
 for (let i = 0; i < need.length; i += 40) {

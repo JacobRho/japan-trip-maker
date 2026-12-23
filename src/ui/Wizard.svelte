@@ -66,7 +66,7 @@
     idea = "";
   }
   const move = (i, d) => { const [r] = t.route.splice(i, 1); t.route.splice(i + d, 0, r); idea = ""; };
-  function useIdea(x) { t.route = ideaRoute(x, t.nights, t.arr, t.dep); idea = x.id; msg = ""; }
+  function useIdea(x) { t.route = ideaRoute(x, t.nights, t.arr, t.dep, dated ? t.start : null); idea = x.id; msg = ""; }
   function own(e) {
     e.preventDefault();
     const f = new FormData(e.target), name = String(f.get("name")).trim(), near = PLACE[f.get("near")];
@@ -190,7 +190,7 @@
           <h2>Not sure? Start with a route</h2>
           <div class="ideas">
             {#each IDEAS as x (x.id)}
-              {@const r = ideaRoute(x, t.nights, t.arr, t.dep)}
+              {@const r = ideaRoute(x, t.nights, t.arr, t.dep, dated ? t.start : null)}
               <button type="button" class="idea" class:on={idea === x.id} aria-pressed={idea === x.id} onclick={() => useIdea(x)}>
                 <Scene name={x.scene || sceneOf(t, x.list[0][0] === "tokyo" ? x.list[1][0] : x.list[0][0])} />
                 <span><b>{x.name}</b><span class="small muted">{r.map((q) => PLACE[q.p].name).join(", ")}</span></span>

@@ -62,6 +62,7 @@ console.log("start page and guide");
 for (const [n, o] of [["phone", {}], ["small", { viewport: { width: 320, height: 640 } }], ["wide", { viewport: { width: 1280, height: 860 } }], ["dark", { colorScheme: "dark" }]]) {
   const p = await page(o);
   await p.goto(url); await p.waitForSelector("h1");
+  ok(await p.evaluate(async () => { await document.fonts.ready; return ["700", "900"].every((w) => [...document.fonts].some((f) => /Zen Kaku"?$/.test(f.family) && f.weight === w && f.status === "loaded")); }), "headings use the built-in font");
   await fits(p, "start " + n); await shot(p, "start-" + n);
   await at(p, "#/guide"); await fits(p, "guide " + n); if (n !== "small") await shot(p, "guide-" + n);
   await at(p, "#/private"); ok(await p.getByRole("heading", { name: "Is my trip private?" }).isVisible(), "privacy page opens"); await fits(p, "private " + n); if (n !== "small") await shot(p, "private-" + n);

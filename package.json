@@ -9,7 +9,7 @@
     "streets": "node scripts/build-streets.mjs",
     "fonts": "node scripts/build-fonts.mjs",
     "build": "vite build",
-    "test": "node scripts/test.mjs",
+    "test": "node --no-deprecation scripts/check-plans.mjs && node scripts/test.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name japan-trip-maker --branch main --commit-dirty=true"
   },
   "devDependencies": {

@@ -22,7 +22,8 @@ const face = async (family, file, weight, set) => {
 };
 let css = "/* Zen Kaku Gothic New and IBM Plex Mono, SIL Open Font Licence 1.1. Built by scripts/build-fonts.mjs */\n";
 for (const [file, w] of [["Regular", 400], ["Bold", 700], ["Black", 900]]) css += await face("Zen Kaku", `ZenKakuGothicNew-${file}.ttf`, w, latin);
-css += await face("Zen Kaku", "ZenKakuGothicNew-Bold.ttf", "400 900", jp);
+// a family of its own: in "Zen Kaku" its weight range would hide the 700 and 900 above
+css += await face("Zen Kaku JP", "ZenKakuGothicNew-Bold.ttf", "400 900", jp);
 const mono = new Set([..."0123456789:.,-+/¥ –abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c) => c.codePointAt(0)));
 css += await face("Plex Mono", "IBMPlexMono-Medium.ttf", 500, mono);
 writeFileSync("src/fonts/fonts.css", css);

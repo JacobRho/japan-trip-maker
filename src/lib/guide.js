@@ -107,9 +107,13 @@ export const km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 
 export const plain = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const byName = {};
 for (const p of GUIDE) for (const t of p.things) byName[p.id + ":" + plain(t.t)] = t;
-export const thing = (pid, name) => byName[pid + ":" + plain(name)] || null;
+// Names we've since corrected, so links and trips made before still find the place.
+const OLD_NAMES = { "Shribeshi River rafting": "Shiribetsu River rafting", "Shiribeshi River rafting": "Shiribetsu River rafting" };
+const renamed = Object.fromEntries(Object.entries(OLD_NAMES).map(([a, b]) => [plain(a), plain(b)]));
+const key = (name) => { const n = plain(name); return renamed[n] || n; };
+export const thing = (pid, name) => byName[pid + ":" + key(name)] || null;
 export function findThing(name) {
-  const n = plain(name);
+  const n = key(name);
   if (n.length < 5) return null;
   for (const p of GUIDE) for (const t of p.things) if (plain(t.t) === n) return { ...t, place: p.id };
   return null;
@@ -139,19 +143,28 @@ export function pinFor(s, pid) {
 
 // Route ideas. Each place: [id, fewest nights worth it, most nights]. Earlier = more important.
 export const IDEAS = [
-  { id: "classic", name: "The classic first trip", line: "Tokyo, Kyoto and the big sights", list: [["tokyo", 3, 5], ["kyoto", 2, 4], ["osaka", 1, 3], ["hakone", 1, 1], ["hiroshima", 1, 2], ["kanazawa", 1, 2], ["takayama", 1, 2], ["miyajima", 1, 1]] },
+  { id: "classic", name: "The classic first trip", line: "Tokyo, Kyoto and the big sights", list: [["tokyo", 3, 5], ["kyoto", 2, 4], ["osaka", 1, 3], ["hiroshima", 2, 2], ["hakone", 1, 1], ["kanazawa", 1, 2], ["takayama", 1, 2]] },
   { id: "food", name: "Cities and food", line: "Markets, ramen counters and late nights", list: [["osaka", 2, 3], ["tokyo", 3, 6], ["fukuoka", 2, 3], ["kanazawa", 1, 2], ["hiroshima", 1, 2], ["kyoto", 2, 3], ["kobe", 1, 1]] },
   { id: "alps", name: "Mountains and hot springs", line: "Old towns, snow and long baths", list: [["tokyo", 2, 4], ["takayama", 1, 2], ["hakone", 1, 2], ["kanazawa", 1, 2], ["matsumoto", 1, 2], ["nagano", 1, 2], ["shirakawago", 1, 1], ["kiso", 1, 1], ["kyoto", 2, 3]] },
-  { id: "art", scene: "artisland", name: "Art islands and quiet towns", line: "The Inland Sea at an easy pace", list: [["kyoto", 2, 4], ["naoshima", 1, 2], ["hiroshima", 1, 2], ["okayama", 1, 1], ["takamatsu", 1, 1], ["onomichi", 1, 2], ["miyajima", 1, 1], ["osaka", 1, 2], ["matsuyama", 1, 2]] },
+  { id: "art", scene: "artisland", name: "Art islands and quiet towns", line: "The Inland Sea at an easy pace", list: [["kyoto", 2, 4], ["naoshima", 1, 2], ["hiroshima", 2, 2], ["okayama", 1, 1], ["takamatsu", 1, 1], ["onomichi", 1, 2], ["osaka", 1, 2], ["matsuyama", 1, 2]] },
   { id: "south", name: "The south: Kyushu", line: "Volcanoes, harbours and steam", list: [["fukuoka", 2, 3], ["nagasaki", 1, 2], ["beppu", 1, 2], ["kumamoto", 1, 2], ["kagoshima", 1, 2], ["takachiho", 1, 1], ["yakushima", 2, 3], ["hiroshima", 1, 2]] },
-  { id: "north", name: "The north: Hokkaido", line: "Powder snow in winter, flowers in July", list: [["sapporo", 2, 4], ["otaru", 1, 1], ["hakodate", 1, 2], ["furano", 1, 2], ["niseko", 2, 5], ["aomori", 1, 2], ["sendai", 1, 2], ["tokyo", 2, 3]] },
-  { id: "beach", name: "Sea and sunshine", line: "Okinawa and the coral islands", list: [["naha", 3, 5], ["ishigaki", 2, 5], ["tokyo", 2, 4], ["fukuoka", 1, 2]] },
+  { id: "north", name: "The north: Hokkaido", line: "Powder snow in winter, flowers in July", list: [["sapporo", 2, 3], ["otaru", 1, 1], ["hakodate", 1, 2], ["furano", 1, 2], ["niseko", 2, 3], ["aomori", 1, 2], ["sendai", 1, 2], ["tokyo", 2, 3]] },
+  { id: "beach", name: "Sea and sunshine", line: "Okinawa and the coral islands", list: [["naha", 3, 5], ["ishigaki", 2, 4], ["tokyo", 2, 4], ["fukuoka", 1, 2]] },
 ];
 
-export function ideaRoute(idea, nights, from, to) {
+export function inSeason(t, iso) {
+  if (!t.o) return true;
+  const d = iso.slice(5), [a, b] = t.o;
+  return a <= b ? d >= a && d <= b : d >= a || d <= b;
+}
+
+export function ideaRoute(idea, nights, from, to, start = null) {
   const pick = [];
   let left = nights;
-  for (const [id, lo, hi] of idea.list) {
+  // hours of daytime things to do in each place at that time of year
+  const hours = (id) => PLACE[id].things.reduce((s, t) => s + (t.e || t.m >= 480 || (start && !inSeason(t, start)) ? 0 : t.m), 0) / 60;
+  const list = idea.list.map(([id, lo, hi]) => { const n = Math.max(1, Math.min(hi, 1 + Math.floor(hours(id) / 4.5))); return [id, Math.min(lo, n), n]; });
+  for (const [id, lo, hi] of list) {
     if (!pick.length) { const n = Math.min(lo, left); pick.push({ p: id, n, hi }); left -= n; continue; }
     if (left >= lo) { pick.push({ p: id, n: lo, hi }); left -= lo; }
     // fewer stops, longer stays: about one stop per 2-3 nights
@@ -160,7 +173,10 @@ export function ideaRoute(idea, nights, from, to) {
   for (let guard = 0; left > 0 && guard < 200; guard++) {
     let given = false;
     for (const x of pick) if (left > 0 && x.n < x.hi) { x.n++; left--; given = true; }
-    if (!given) { pick[0].n += left; left = 0; }
+    if (given) continue;
+    // everywhere has as many nights as it can fill: go somewhere else too, and only then stay longer
+    const more = list.find(([id, lo]) => lo <= left && !pick.some((x) => x.p === id));
+    if (more) { pick.push({ p: more[0], n: more[1], hi: more[2] }); left -= more[1]; } else pick.reduce((a, x) => (hours(x.p) / x.n > hours(a.p) / a.n ? x : a)).hi++;
   }
   const out = order(pick.map(({ p, n }) => ({ p, n })), from, to);
   // sleep near the airport before flying home when it is far from the last stop

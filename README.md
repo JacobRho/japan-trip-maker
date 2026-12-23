@@ -57,7 +57,7 @@ If you don't write code, an AI coding tool can make changes for you. Open this f
 
 | File | What it is |
 | --- | --- |
-| `src/data/guide.txt` | The guidebook: places, things to do, closing days. Run `npm run guide` after changing it. |
+| `src/data/guide.txt` | The guidebook: places, things to do, must-sees, seasons and closing days. How to edit it is explained at the top of the file. Run `npm run guide` after changing it. |
 | `src/ui/` | The screens. `Landing.svelte` is the front page and `Guide.svelte` is the step-by-step guide. |
 | `src/ui/Private.svelte` | Tells visitors what is saved where. Keep it true if you change how trips are saved or sent. |
 | `src/ui/Phone.svelte` | Puts a trip on an iPhone. The trip travels in the address, because Home Screen apps can't see Safari's storage. |
@@ -77,7 +77,7 @@ npm run build
 npm test
 ```
 
-The test clicks through the site like a visitor. On Windows it uses Microsoft Edge. On a Mac or Linux, run `npx playwright install chromium` once first. To test a published site, add its address: `npm test -- https://my-trip-site.pages.dev/`
+The test first plans thousands of trips and checks that nothing is closed, out of season, too late in the day or missing a big sight. Then it clicks through the site like a visitor. On Windows it uses Microsoft Edge. On a Mac or Linux, run `npx playwright install chromium` once first. To test a published site, add its address: `npm test -- https://my-trip-site.pages.dev/`
 
 ### Don't lose people's trips
 
@@ -87,7 +87,7 @@ Once people use your copy, their trips are in their browsers and in links they'v
 - the names trips are saved under (`jtm:` in `src/lib/trip.js`)
 - the short place names at the start of the `@` lines in `guide.txt`
 
-`scripts/saved-v1.json` is a made-up trip saved by the first public version. `npm test` checks that it still opens unchanged, so don't edit it.
+`scripts/saved-v1.json` is a made-up trip saved by the first public version. `scripts/old-links.json` holds two links made by an early version. `npm test` checks that they all still open unchanged, so don't edit them. If you correct a name in `guide.txt`, add the old one to `OLD_NAMES` in `src/lib/guide.js`.
 
 Never put a real trip, booking number or address in this repository.
 

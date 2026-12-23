@@ -3,50 +3,59 @@
 # Name | kind | minutes | part of town | interests | what it is, in one sentence | Wikipedia title (for the map pin) or lat,lng
 # kinds: temple shrine castle garden nature museum art food view onsen shop fun walk
 # interests: food hist nature art shop anime onsen kids night photo
-# {2027-01-12..2027-03-19} at the end of the sentence = closed then, so the planner skips it on those dates
-# ! after the name = book ahead.   * after the name = best in the evening
+# after the name:   ! = book ahead   * = best in the evening   + = a must-see, so it goes in before anything else
+# after a day trip: + = the one most people come for (nara+)
+# at the end of the sentence, as many as you need. The planner follows them and visitors never see them:
+#   {2027-01-12..2027-03-19}   closed between those dates
+#   {closed Mon Fri}           closed every week on those days
+#   {open daily}               a museum that doesn't close on Mondays
+#   {open 17 Apr..15 Nov}      only worth it in that part of the year, every year
+#   {by 15:30}                 don't start later than this
+#   {early}                    first thing in the morning
+#   {must for anime}           a must-see for people who picked that interest
+# Changing a name? Add the old one to OLD_NAMES in src/lib/guide.js, or links people already sent lose that stop's details.
 
 @tokyo | Tokyo | 東京 | 35.681,139.767 | Kanto | skytree | 4 | kamakura nikko yokohama hakone kawaguchiko | The giant, bright, endlessly walkable capital: old temples, neon, and the best food city on earth.
-Sensō-ji | temple | 75 | Asakusa and Ueno | hist photo kids | Tokyo's oldest temple, reached through the Thunder Gate and a lane of snack stalls. | Sensō-ji
-Meiji Shrine | shrine | 75 | Harajuku and Shibuya | hist nature | A calm forest walk to Tokyo's grandest shrine, right beside busy Harajuku. | Meiji Shrine
-Shibuya Crossing | walk | 45 | Harajuku and Shibuya | photo night shop | The famous scramble. Cross it once, then watch it from above. | Shibuya Crossing
+Sensō-ji + | temple | 75 | Asakusa and Ueno | hist photo kids | Tokyo's oldest temple, reached through the Thunder Gate and a lane of snack stalls. | Sensō-ji
+Meiji Shrine + | shrine | 75 | Harajuku and Shibuya | hist nature | A calm forest walk to Tokyo's grandest shrine, right beside busy Harajuku. | Meiji Shrine
+Shibuya Crossing + | walk | 45 | Harajuku and Shibuya | photo night shop | The famous scramble. Cross it once, then watch it from above. | Shibuya Crossing
 Shibuya Sky ! | view | 75 | Harajuku and Shibuya | photo night | An open-air rooftop over the whole city. Sunset slots sell out first. | Shibuya Scramble Square
 Harajuku and Takeshita Street | shop | 60 | Harajuku and Shibuya | shop kids anime | Crepes, costumes and teenage fashion on one very lively lane. | Takeshita Street
 Omotesandō | shop | 60 | Harajuku and Shibuya | shop art | A tree-lined avenue of showpiece architecture, boutiques and coffee. | Omotesandō
-Tsukiji Outer Market | food | 90 | Ginza and Tokyo Bay | food | Breakfast on the move: tuna, sweet omelette, grilled scallops. Go before noon. | Tsukiji fish market
-teamLab Planets ! | art | 120 | Ginza and Tokyo Bay | art kids photo | Walk barefoot through rooms of light, water and flowers. | 35.6491,139.7898
+Tsukiji Outer Market + | food | 90 | Ginza and Tokyo Bay | food | Breakfast on the move: tuna, sweet omelette, grilled scallops. Go before noon. {closed Sun} {by 11:00} | Tsukiji fish market
+teamLab Planets !+ | art | 120 | Ginza and Tokyo Bay | art kids photo | Walk barefoot through rooms of light, water and flowers. {open daily} {by 18:00} | 35.6491,139.7898
 Ginza | shop | 75 | Ginza and Tokyo Bay | shop food | Department stores, flagship shops and wonderful basement food halls. | Ginza
 Hama-rikyū Gardens | garden | 60 | Ginza and Tokyo Bay | nature hist | A tidal garden with a teahouse on the pond and skyscrapers all around. | Hama-rikyū Gardens
 Ueno Park | garden | 60 | Asakusa and Ueno | nature kids | A big park with a lotus pond, shrines, a zoo and several museums. | Ueno Park
-Tokyo National Museum | museum | 120 | Asakusa and Ueno | hist art | Samurai swords, kimono and painted screens in the country's best collection. | Tokyo National Museum
-Ameyoko market street | food | 60 | Asakusa and Ueno | food shop | A noisy market under the train tracks, good for cheap bites. | 35.7095,139.7745
+Tokyo National Museum | museum | 120 | Asakusa and Ueno | hist art | Samurai swords, kimono and painted screens in the country's best collection. {closed Mon} {by 15:00} | Tokyo National Museum
+Ameyoko market street | food | 60 | Asakusa and Ueno | food shop | A noisy market under the train tracks, good for cheap bites. {by 17:00} | 35.7095,139.7745
 Tokyo Skytree | view | 75 | Asakusa and Ueno | photo kids | The tallest tower in Japan, with Mt Fuji on a clear morning. | Tokyo Skytree
 Kappabashi Kitchen Street | shop | 60 | Asakusa and Ueno | shop food | Knives, bowls and very convincing plastic food. | Kappabashi-dori
-Akihabara | shop | 120 | Akihabara and the old centre | anime shop kids | Eight-floor game arcades, model shops, manga and retro consoles. | Akihabara
-Imperial Palace East Gardens | garden | 75 | Akihabara and the old centre | hist nature | Moats and huge stone walls where Edo Castle stood. | Tokyo Imperial Palace
+Akihabara + | shop | 120 | Akihabara and the old centre | anime shop kids | Eight-floor game arcades, model shops, manga and retro consoles. | Akihabara
+Imperial Palace East Gardens | garden | 75 | Akihabara and the old centre | hist nature | Moats and huge stone walls where Edo Castle stood. {closed Mon Fri} {by 15:00} | Tokyo Imperial Palace
 Kanda Myojin | shrine | 40 | Akihabara and the old centre | hist anime | A bright red shrine where people bless their gadgets. | Kanda Shrine
 Yanaka old town | walk | 90 | Akihabara and the old centre | hist food photo | Low wooden houses, cats, and a shopping street from another era. | Yanaka, Tokyo
-Shinjuku Gyoen | garden | 75 | Shinjuku and the west | nature photo | Three gardens in one, and one of the best blossom spots in the city. | Shinjuku Gyo-en
+Shinjuku Gyoen | garden | 75 | Shinjuku and the west | nature photo | Three gardens in one, and one of the best blossom spots in the city. {closed Mon} {by 15:30} | Shinjuku Gyo-en
 Tokyo Metropolitan Government Building | view | 45 | Shinjuku and the west | photo | Free views from the 45th floor. | Tokyo Metropolitan Government Building
 Golden Gai * | walk | 90 | Shinjuku and the west | night food | Six alleys of bars the size of a closet. | Shinjuku Golden Gai
 Omoide Yokochō * | food | 75 | Shinjuku and the west | food night photo | Smoky yakitori counters under paper lanterns. | 35.6929,139.6997
-Ghibli Museum ! | museum | 150 | Shinjuku and the west | anime kids art | Studio Ghibli's own small, magical museum. Tickets are only sold ahead. | Ghibli Museum
+Ghibli Museum ! | museum | 150 | Shinjuku and the west | anime kids art | Studio Ghibli's own small, magical museum. Tickets are only sold ahead. {closed Tue} {2026-12-27..2027-01-02} {by 16:00} {must for anime} | Ghibli Museum
 Shimokitazawa | shop | 90 | Shinjuku and the west | shop food night | Second-hand clothes, curry and tiny music venues. | Shimokitazawa
-teamLab Borderless ! | art | 150 | Roppongi and Tokyo Tower | art photo | A maze of moving light that spills from room to room. | Azabudai Hills
+teamLab Borderless ! | art | 150 | Roppongi and Tokyo Tower | art photo | A maze of moving light that spills from room to room. {open daily} {by 18:00} | Azabudai Hills
 Tokyo Tower | view | 60 | Roppongi and Tokyo Tower | photo night kids | The red and white tower from every old Tokyo postcard. | Tokyo Tower
-Zōjō-ji | temple | 40 | Roppongi and Tokyo Tower | hist photo | A great temple with Tokyo Tower standing right behind it. The old gate is being restored. | Zōjō-ji
-Mori Art Museum | art | 90 | Roppongi and Tokyo Tower | art night | Modern art on the 53rd floor, usually open into the evening. Closed from 24 September 2027 to late April 2028. {2027-09-24..2028-04-30} | Mori Art Museum
+Zōjō-ji | temple | 40 | Roppongi and Tokyo Tower | hist photo | A great temple with Tokyo Tower standing right behind it. The Sangedatsumon gate is under restoration until about 2032, but you can walk through under a temporary roof. | Zōjō-ji
+Mori Art Museum | art | 90 | Roppongi and Tokyo Tower | art night | Modern art on the 53rd floor, usually open into the evening. Closed from 24 September 2027 to late April 2028. {2027-09-24..2028-04-30} {open daily} {by 19:00} | Mori Art Museum
 Tokyo Disneyland or DisneySea ! | fun | 600 | Theme park day | kids | A full day out. DisneySea exists nowhere else in the world. | Tokyo Disney Resort
 
 @yokohama | Yokohama | 横浜 | 35.4437,139.638 | Kanto | harbour | 1 | kamakura tokyo | A breezy port city with a big Chinatown, half an hour from Tokyo.
-Yokohama Chinatown | food | 90 | Harbour | food kids | One of the world's largest Chinatowns: steamed buns first. | Yokohama Chinatown
-Cup Noodles Museum | fun | 90 | Harbour | kids food | Design your own cup of noodles to take home. | 35.4555,139.6388
+Yokohama Chinatown + | food | 90 | Harbour | food kids | One of the world's largest Chinatowns: steamed buns first. | Yokohama Chinatown
+Cup Noodles Museum | fun | 90 | Harbour | kids food | Design your own cup of noodles to take home. {closed Tue} {by 16:00} | 35.4555,139.6388
 Red Brick Warehouse | shop | 60 | Harbour | shop photo | Old customs houses, now shops and cafés by the water. | Yokohama Red Brick Warehouse
 Sankei-en | garden | 90 | South side | nature hist | A landscaped garden with historic buildings brought from Kyoto and Kamakura. | Sankei-en
 Minato Mirai waterfront * | view | 60 | Harbour | night photo | The harbour lights and big wheel after dark. | Minato Mirai 21
 
 @kamakura | Kamakura | 鎌倉 | 35.3192,139.5467 | Kanto | temple | 1 | tokyo yokohama | A seaside town of temples, an hour from Tokyo, with a giant bronze Buddha.
-Great Buddha of Kōtoku-in | temple | 45 | Hase | hist photo kids | An 11-metre bronze Buddha that has sat outdoors for centuries. | Kōtoku-in
+Great Buddha of Kōtoku-in + | temple | 45 | Hase | hist photo kids | A bronze Buddha more than 11 metres tall that has sat outdoors for centuries. | Kōtoku-in
 Hase-dera | temple | 60 | Hase | hist nature photo | Sea views, a cave, and hydrangeas in June. | Hase-dera (Kamakura)
 Tsurugaoka Hachimangū | shrine | 60 | Central Kamakura | hist | The town's main shrine, at the top of a long avenue. | Tsurugaoka Hachimangū
 Hōkoku-ji bamboo garden | temple | 45 | Central Kamakura | nature photo | A small bamboo grove where you can sit with a bowl of matcha. | Hōkoku-ji
@@ -54,71 +63,79 @@ Komachi Street | food | 60 | Central Kamakura | food shop | Snack stalls and sma
 Enoshima | walk | 150 | Enoshima | nature photo food | A small shrine-covered island at the end of the Enoden tram line. | Enoshima
 
 @nikko | Nikkō | 日光 | 36.7199,139.6982 | Kanto | temple | 1 | tokyo | Lavishly carved shrines in a cedar forest, with lakes and waterfalls above.
-Nikkō Tōshō-gū | shrine | 120 | Shrines | hist art photo | The gold-covered shrine of the first Tokugawa shogun. Find the three wise monkeys. | Nikkō Tōshō-gū
+Nikkō Tōshō-gū + | shrine | 120 | Shrines | hist art photo | The gold-covered shrine of the first Tokugawa shogun. Find the three wise monkeys. | Nikkō Tōshō-gū
 Shinkyo Bridge | walk | 20 | Shrines | photo hist | A red lacquered bridge over a rushing river. | 36.7533,139.6040
 Rinnō-ji | temple | 45 | Shrines | hist | Nikkō's great temple, with three enormous gilded Buddhas. | Rinnō-ji
 Kegon Falls | nature | 60 | Lake Chūzenji | nature photo | A 97-metre waterfall with a lift down to the base. | Kegon Falls
 Lake Chūzenji | nature | 90 | Lake Chūzenji | nature photo | A high lake below a volcano, famous for autumn colour. | Lake Chūzenji
 
 @hakone | Hakone | 箱根 | 35.2324,139.1069 | Kanto | fuji | 1 | odawara | Hot springs, mountain railways and, with luck, Mt Fuji across the lake.
-Hakone Open-Air Museum | art | 120 | Gōra | art kids nature | Large sculpture on green hillsides, a Picasso hall and a foot bath. | Hakone Open-Air Museum
-Ōwakudani | nature | 60 | Ropeway and lake | nature photo kids | A steaming volcanic valley, reached by ropeway. Try a black egg. Buses replace part of the ropeway from 12 January to 26 February 2027. | Ōwakudani
-Lake Ashi cruise | view | 60 | Ropeway and lake | photo kids nature | A boat across the lake with Mt Fuji behind, if the clouds allow. | Lake Ashi
+Hakone Open-Air Museum + | art | 120 | Gōra | art kids nature | Large sculpture on green hillsides, a Picasso hall and a foot bath. {open daily} {by 15:30} | Hakone Open-Air Museum
+Ōwakudani + | nature | 60 | Ropeway and lake | nature photo kids | A steaming volcanic valley, reached by ropeway. Try a black egg. Buses replace part of the ropeway 7–24 December 2026 and 12 January to 26 February 2027. {by 15:30} | Ōwakudani
+Lake Ashi cruise + | view | 60 | Ropeway and lake | photo kids nature | A boat across the lake with Mt Fuji behind, if the clouds allow. {by 16:00} | Lake Ashi
 Hakone Shrine | shrine | 45 | Ropeway and lake | hist photo | A red torii gate standing in the lake. | Hakone Shrine
 Old Tōkaidō cedar avenue | walk | 45 | Ropeway and lake | nature hist | A short walk on the old Edo road between giant cedars. | 35.1965,139.0265
 Hot spring bath | onsen | 90 | Gōra | onsen | Soak at your inn, or visit a day bath. Wash first, no swimsuits. | Gōra Station
 
 @kawaguchiko | Mt Fuji lakes | 河口湖 | 35.5170,138.7510 | Chubu | fuji | 1 | tokyo hakone | The closest easy base for big, clear views of Mt Fuji.
-Lake Kawaguchi north shore | view | 90 | Lakeside | photo nature | The classic Fuji view across the water. Mornings are clearest. | Lake Kawaguchi
-Chureito Pagoda | view | 75 | Fujiyoshida | photo hist | About 400 steps up to the view of a red pagoda and Mt Fuji. | 35.5011,138.8014
-Mt Fuji Panoramic Ropeway | view | 60 | Lakeside | photo kids | A quick ride up to a lookout over the lake. | 35.5011,138.7745
+Lake Kawaguchi north shore + | view | 90 | Lakeside | photo nature | The classic Fuji view across the water. Mornings are clearest. | Lake Kawaguchi
+Chureito Pagoda + | view | 75 | Fujiyoshida | photo hist | About 400 steps up to the view of a red pagoda and Mt Fuji. | 35.5011,138.8014
+Mt Fuji Panoramic Ropeway | view | 60 | Lakeside | photo kids | A quick ride up to a lookout over the lake. Closed 7–17 December 2026 for its annual inspection. {2026-12-07..2026-12-17} | 35.5011,138.7745
 Oshino Hakkai | nature | 75 | Fujiyoshida | nature photo | Eight very clear spring ponds in a small village. | Oshino Hakkai
 Fuji-Q Highland | fun | 300 | Fujiyoshida | kids | Record-breaking roller coasters with Mt Fuji behind them. | Fuji-Q Highland
 Lakeside hot spring | onsen | 90 | Lakeside | onsen | Many inns here have baths that face the mountain. | 35.5060,138.7640
 
-@sapporo | Sapporo | 札幌 | 43.0618,141.3545 | Hokkaido | snowcity | 2 | otaru | The relaxed capital of the north: snow, beer, ramen and seafood.
-Odori Park | walk | 45 | City centre | nature photo | A long green strip through the centre, home of the February Snow Festival. | Odori Park
-Nijō Market | food | 60 | City centre | food | Crab, sea urchin and seafood rice bowls for breakfast. | 43.0578,141.3585
-Sapporo Beer Museum | museum | 75 | City centre | food hist | A red-brick brewery with tastings and a beer hall. | Sapporo Beer Museum
+@sapporo | Sapporo | 札幌 | 43.0618,141.3545 | Hokkaido | snowcity | 2 | otaru+ | The relaxed capital of the north: snow, beer, ramen and seafood.
+Odori Park + | walk | 45 | City centre | nature photo | A long green strip through the centre, home of the February Snow Festival. | Odori Park
+Nijō Market | food | 60 | City centre | food | Crab, sea urchin and seafood rice bowls for breakfast. {by 13:00} | 43.0578,141.3585
+Sapporo Beer Museum | museum | 75 | City centre | food hist | A red-brick brewery with tastings and a beer hall. {closed Mon} {by 17:00} | Sapporo Beer Museum
 Ramen Alley * | food | 60 | City centre | food night | A tiny lane of miso ramen counters in Susukino. | 43.0551,141.3546
 Maruyama Park and Hokkaido Shrine | shrine | 90 | West side | nature hist | Tall trees, quiet paths and the island's main shrine. | Hokkaido Shrine
 Mt Moiwa ropeway * | view | 90 | West side | night photo | One of Japan's best night views. | Mount Moiwa
-Moerenuma Park | art | 90 | East side | art nature kids | A whole park designed as one sculpture by Isamu Noguchi. | 43.1236,141.4268
+Moerenuma Park | art | 90 | East side | art nature kids | A whole park designed as one sculpture by Isamu Noguchi. {open daily} | 43.1236,141.4268
+Shiroi Koibito Park | fun | 90 | West side | kids food shop | A biscuit factory dressed up as a little European town. {2027-01-01..2027-01-02} {by 15:00} | 43.0887,141.2717
+Jōzankei Onsen | onsen | 210 | Jōzankei | onsen nature | A hot spring valley a little over an hour away by bus. Some of the buses need booking. {by 13:30} | 42.9652,141.1652
 @otaru | Otaru | 小樽 | 43.1907,140.9947 | Hokkaido | harbour | 1 | sapporo | A small canal port known for glass, music boxes and sushi.
-Otaru Canal | walk | 60 | Canal | photo hist | Stone warehouses along the water, lovely at dusk. | 43.1985,141.0022
+Otaru Canal + | walk | 60 | Canal | photo hist | Stone warehouses along the water, lovely at dusk. | 43.1985,141.0022
 Sakaimachi Street | shop | 90 | Canal | shop food | Glass workshops, music boxes and cheesecake. | 43.1935,141.0040
 Sushi Street | food | 60 | Canal | food | A short street of sushi counters near the port. | 43.1945,140.9995
 Mt Tengu | view | 90 | Mountain | nature photo | A ropeway above the town, with skiing in winter. | 43.1722,140.9780
 @niseko | Niseko | ニセコ | 42.8048,140.6874 | Hokkaido | alps | 3 | sapporo | Deep powder snow in winter, rafting and hiking in summer.
-Ski or snowboard day | nature | 360 | Slopes | nature kids | Some of the most reliable powder snow in the world. | 42.8625,140.6989
+Ski or snowboard day + | nature | 360 | Slopes | nature kids | Some of the most reliable powder snow in the world. {open 5 Dec..10 Apr} {by 11:00} | 42.8625,140.6989
 Mt Yōtei views | view | 60 | Village | photo nature | A near-perfect volcano cone that looks like Mt Fuji. | Mount Yōtei
 Hot spring bath | onsen | 90 | Village | onsen | Outdoor baths in the snow, open to day visitors at many hotels. | 42.8560,140.7040
-Shribeshi River rafting ! | nature | 180 | Village | nature kids | Gentle in summer, wild in spring. | Kutchan, Hokkaido
+Shiribetsu River rafting ! | nature | 180 | Village | nature kids | Wild in spring, gentle in summer. Runs from about late April to mid-October. {open 25 Apr..15 Oct} | Kutchan, Hokkaido
 Milk Kobo | food | 60 | Village | food kids | A dairy farm shop with cream puffs and a volcano view. | 42.8370,140.6749
+Second day on the slopes | nature | 360 | Slopes | nature kids | Four linked resorts share the mountain, so try another one. {open 5 Dec..10 Apr} {by 11:00} | 42.8510,140.6660
+Shinsennuma marsh | nature | 120 | Mountains | nature photo | A boardwalk to a mirror-still pond, high in the hills. You need a car or a summer bus, and the road shuts for winter. {open 1 Jun..20 Oct} {by 15:00} | 42.9042,140.5928
 
 @furano | Furano and Biei | 富良野 | 43.3420,142.3832 | Hokkaido | beachfield | 2 | asahikawa | Rolling farmland and lavender fields that peak in July.
-Farm Tomita | nature | 90 | Fields | nature photo | Striped flower fields and lavender ice cream, best in July. | 43.4185,142.4275
-Blue Pond | nature | 45 | Biei | nature photo | A strangely blue pond full of bare trees. | 43.4935,142.6140
-Patchwork Road | view | 120 | Biei | photo nature | A bike or car loop over gentle hills. | Biei, Hokkaido
+Farm Tomita + | nature | 90 | Fields | nature photo | Striped flower fields and lavender ice cream, best in July. The fields are bare from November to April. {open 1 May..31 Oct} | 43.4185,142.4275
+Blue Pond + | nature | 45 | Biei | nature photo | A strangely blue pond full of bare trees. | 43.4935,142.6140
+Patchwork Road | view | 120 | Biei | photo nature | A bike or car loop over gentle hills. {open 20 Apr..10 Nov} | Biei, Hokkaido
 Ningle Terrace * | shop | 60 | Furano | shop night | Little wooden craft cabins lit up in the forest. | 43.3215,142.3500
 Furano Cheese Factory | food | 60 | Furano | food kids | Watch cheese being made, then eat it. | 43.3265,142.3700
+Shikisai-no-oka | nature | 60 | Biei | nature photo kids | Bright stripes of flowers over rolling hills, from late April to late October. {open 25 Apr..25 Oct} | 43.5281,142.4660
+Skiing at Furano | nature | 300 | Furano | nature kids | Dry snow, long runs and fewer people than Niseko. {open 5 Dec..10 Apr} {by 11:00} | 43.3326,142.3281
+Asahiyama Zoo | fun | 180 | Asahikawa | kids nature | Polar bears and seals up close, and a penguin walk in deep winter. Closed for most of April. {2026-12-30..2027-01-01} {2027-04-08..2027-04-30} {2027-12-30..2028-01-01} {by 12:30} | 43.7686,142.4793
 
 @hakodate | Hakodate | 函館 | 41.7687,140.7288 | Hokkaido | harbour | 1 | aomori | A hilly harbour with a morning market and a famous night view.
-Hakodate Morning Market | food | 75 | Harbour | food | Squid, crab and rice bowls from early morning. | 41.7727,140.7264
-Motomachi | walk | 90 | Harbour | hist photo | Old churches and consulates on streets that run down to the sea. | 41.7640,140.7115
-Mt Hakodate * | view | 75 | Harbour | night photo | The city lights squeezed between two bays. | Mount Hakodate
+Hakodate Morning Market | food | 75 | Harbour | food | Squid, crab and rice bowls from early morning. {by 11:30} | 41.7727,140.7264
+Motomachi + | walk | 90 | Harbour | hist photo | Old churches and consulates on streets that run down to the sea. | 41.7640,140.7115
+Mt Hakodate *+ | view | 75 | Harbour | night photo | The city lights squeezed between two bays. | Mount Hakodate
 Goryōkaku | castle | 90 | Goryōkaku | hist photo | A star-shaped fort, best seen from the tower beside it. | Goryōkaku
 Yunokawa Onsen | onsen | 90 | Goryōkaku | onsen | A seaside hot spring district at the end of the tram line. | 41.7790,140.7900
 
 @aomori | Aomori and Hirosaki | 青森 | 40.8246,140.7400 | Tohoku | snowcity | 2 | hakodate | The snowy top of the main island: festival floats, apples and castles.
-Nebuta Museum Wa Rasse | museum | 75 | Aomori | art kids hist | The huge lit-up floats from the August festival. | 40.8296,140.7357
-Hirosaki Castle | castle | 90 | Hirosaki | hist nature photo | A small original castle in a park full of cherry trees. | Hirosaki Castle
-Aomori Museum of Art | art | 90 | Aomori | art | Home of Yoshitomo Nara's giant white dog. | Aomori Museum of Art
+Nebuta Museum Wa Rasse + | museum | 75 | Aomori | art kids hist | The huge lit-up floats from the August festival. {open daily} | 40.8296,140.7357
+Hirosaki Castle + | castle | 90 | Hirosaki | hist nature photo | A small original castle in a park full of cherry trees. You can't go inside the keep during long repairs, but the park is open. | Hirosaki Castle
+Aomori Museum of Art | art | 90 | Aomori | art | Home of Yoshitomo Nara's giant white dog. {closed Mon} | Aomori Museum of Art
 Sannai-Maruyama Site | museum | 75 | Aomori | hist kids | A large, very old Jōmon village you can walk through. | Sannai-Maruyama Site
-Furukawa Fish Market | food | 60 | Aomori | food | Build your own rice bowl, stall by stall. | 40.8268,140.7375
+Furukawa Fish Market | food | 60 | Aomori | food | Build your own rice bowl, stall by stall. {closed Tue} {by 14:00} | 40.8268,140.7375
+Hakkōda Ropeway | view | 150 | Mountains | nature photo | Up to a high plateau, where the trees turn into snow monsters in January and February. It stops in strong wind. {by 13:30} | 40.6815,140.8464
 
 @sendai | Sendai and Matsushima | 仙台 | 38.2602,140.8824 | Tohoku | island | 2 | yamadera | A leafy city beside a bay of pine-covered islands.
-Matsushima Bay cruise | view | 90 | Matsushima | nature photo | Boats weave between hundreds of tiny pine islands. | Matsushima
+Matsushima Bay cruise + | view | 90 | Matsushima | nature photo | Boats weave between hundreds of tiny pine islands. | Matsushima
 Zuigan-ji | temple | 60 | Matsushima | hist | A great Zen temple with gilded screens. | Zuigan-ji
 Zuihōden | temple | 60 | Sendai | hist art | The colourful tomb of Date Masamune, the one-eyed lord. | Zuihōden
 Aoba Castle site | castle | 60 | Sendai | hist photo | City views beside a famous horseback statue. | Aoba Castle
@@ -126,90 +143,90 @@ Yamadera | temple | 150 | Yamadera | hist nature photo | About 1,000 steps up to
 Beef tongue dinner * | food | 75 | Sendai | food | Gyūtan, grilled over charcoal, is what Sendai eats. | 38.2610,140.8790
 
 @kanazawa | Kanazawa | 金沢 | 36.5613,136.6562 | Chubu | osaka | 2 | shirakawago takayama | A smaller Kyoto by the sea: gardens, gold leaf, samurai lanes and crab.
-Kenroku-en | garden | 90 | Castle and garden | nature photo hist | One of the three great gardens of Japan. | Kenroku-en
+Kenroku-en + | garden | 90 | Castle and garden | nature photo hist | One of the three great gardens of Japan. | Kenroku-en
 Kanazawa Castle Park | castle | 60 | Castle and garden | hist | White walls and wide lawns beside the garden. | 36.5656,136.6597
-21st Century Museum of Contemporary Art | art | 90 | Castle and garden | art kids | A round glass museum with the famous swimming pool you stand under. Closed for renovation from 6 May 2027 to March 2028. {2027-05-06..2028-03-31} | 21st Century Museum of Contemporary Art, Kanazawa
-Ōmichō Market | food | 60 | Old streets | food | The city's kitchen since the 1700s. | 36.5716,136.6562
-Higashi Chaya District | walk | 75 | Old streets | hist photo shop | Wooden teahouses, geisha history and gold-leaf ice cream. | 36.5725,136.6667
+21st Century Museum of Contemporary Art | art | 90 | Castle and garden | art kids | A round glass museum with the famous swimming pool you stand under. Closed for renovation from 6 May 2027 to March 2028. {2027-05-06..2028-03-31} {closed Mon} | 21st Century Museum of Contemporary Art, Kanazawa
+Ōmichō Market | food | 60 | Old streets | food | The city's kitchen since the 1700s. {by 15:00} | 36.5716,136.6562
+Higashi Chaya District + | walk | 75 | Old streets | hist photo shop | Wooden teahouses, geisha history and gold-leaf ice cream. | 36.5725,136.6667
 Nagamachi samurai district | walk | 60 | Old streets | hist | Earth walls, narrow lanes and a restored samurai house. | 36.5637,136.6500
-D. T. Suzuki Museum | museum | 45 | Castle and garden | art hist | A very quiet building about Zen, with a mirror-still pool. | D. T. Suzuki Museum
+D. T. Suzuki Museum | museum | 45 | Castle and garden | art hist | A very quiet building about Zen, with a mirror-still pool. {closed Mon} | D. T. Suzuki Museum
 
-@takayama | Takayama | 高山 | 36.1461,137.2522 | Chubu | alps | 2 | shirakawago | A mountain town of dark wooden houses, sake breweries and morning markets.
-Sanmachi old town | walk | 90 | Old town | hist shop photo | Three streets of merchant houses, sake breweries and Hida beef skewers. | 36.1420,137.2592
-Miyagawa Morning Market | food | 45 | Old town | food shop | Farm stalls along the river until around noon. | 36.1449,137.2580
-Takayama Jinya | museum | 60 | Old town | hist | The old government house, with a rice store and court room. | Takayama Jin'ya
-Hida Folk Village | museum | 90 | Hills | hist kids photo | Thatched farmhouses around a pond, with craft workshops. | Hida Minzoku Mura Folk Village
+@takayama | Takayama | 高山 | 36.1461,137.2522 | Chubu | alps | 2 | shirakawago+ | A mountain town of dark wooden houses, sake breweries and morning markets.
+Sanmachi old town + | walk | 90 | Old town | hist shop photo | Three streets of merchant houses, sake breweries and Hida beef skewers. | 36.1420,137.2592
+Miyagawa Morning Market | food | 45 | Old town | food shop | Farm stalls along the river until around noon. {by 11:00} | 36.1449,137.2580
+Takayama Jinya | museum | 60 | Old town | hist | The old government house, with a rice store and court room. {open daily} | Takayama Jin'ya
+Hida Folk Village | museum | 90 | Hills | hist kids photo | Thatched farmhouses around a pond, with craft workshops. {open daily} {by 15:00} | Hida Minzoku Mura Folk Village
 Higashiyama temple walk | walk | 75 | Old town | hist nature | A quiet path linking temples on the edge of town. | 36.1425,137.2655
-Shinhotaka Ropeway | view | 240 | Hills | nature photo | A double-decker cable car into the Northern Alps. | Shinhotaka Ropeway
+Shinhotaka Ropeway | view | 240 | Hills | nature photo | A double-decker cable car into the Northern Alps. {by 13:00} | Shinhotaka Ropeway
 
 @shirakawago | Shirakawa-go | 白川郷 | 36.2578,136.9060 | Chubu | alps | 1 | takayama kanazawa | A valley of steep thatched farmhouses, unforgettable under snow.
-Ogimachi village | walk | 120 | Village | hist photo nature | Dozens of thatched houses among rice fields. | 36.2578,136.9060
+Ogimachi village + | walk | 120 | Village | hist photo nature | Dozens of thatched houses among rice fields. | 36.2578,136.9060
 Ogimachi viewpoint | view | 40 | Village | photo | The postcard view over the whole village. | 36.2632,136.9075
 Wada House | museum | 40 | Village | hist | The largest farmhouse, open to visitors. | 36.2596,136.9072
 
 @matsumoto | Matsumoto | 松本 | 36.2380,137.9720 | Chubu | osaka | 1 | nagano kiso | A black castle with the Alps behind it, and an easygoing town around it.
-Matsumoto Castle | castle | 90 | Town | hist photo | One of the few original castles left, with very steep stairs. | Matsumoto Castle
+Matsumoto Castle + | castle | 90 | Town | hist photo | One of the few original castles left, with very steep stairs. | Matsumoto Castle
 Nakamachi Street | shop | 60 | Town | shop hist food | White-walled storehouses, now cafés and craft shops. | 36.2340,137.9720
 Matsumoto City Museum of Art | art | 75 | Town | art | Yayoi Kusama was born here, and it shows. | 36.2325,137.9790
 Daiō Wasabi Farm | nature | 90 | Azumino | nature food kids | Clear streams, watermills and wasabi ice cream. | 36.3360,137.9080
-Kamikōchi | nature | 300 | Alps | nature photo | A flat, beautiful valley walk below the peaks. Open mid-April to mid-November. | Kamikōchi
+Kamikōchi + | nature | 300 | Alps | nature photo | A flat, beautiful valley walk below the peaks. The road is only open from mid-April to mid-November. {open 17 Apr..15 Nov} {by 11:00} | Kamikōchi
 
 @nagano | Nagano and the snow monkeys | 長野 | 36.6431,138.1886 | Chubu | alps | 1 | matsumoto | A great temple city, and the park where wild monkeys bathe in hot springs.
-Jigokudani Monkey Park | nature | 240 | Yudanaka | nature photo kids | Wild monkeys in a hot spring, after a 30-minute forest walk. Best in winter. | 36.7327,138.4621
-Zenkō-ji | temple | 90 | Nagano city | hist | A huge, welcoming temple with a pitch-dark tunnel under the altar. | Zenkō-ji
-Shibu Onsen | onsen | 90 | Yudanaka | onsen hist photo | A lantern-lit lane of nine small public baths, for people staying the night. | 36.7345,138.4306
-Togakushi Shrine | shrine | 180 | Togakushi | nature hist | An avenue of ancient cedars, then a bowl of handmade soba. | Togakushi Shrine
+Jigokudani Monkey Park + | nature | 240 | Yudanaka | nature photo kids | Wild monkeys in a hot spring, after a 30-minute forest walk. Best in winter. {by 13:00} | 36.7327,138.4621
+Zenkō-ji + | temple | 90 | Nagano city | hist | A huge, welcoming temple with a pitch-dark tunnel under the altar. | Zenkō-ji
+Shibu Onsen | onsen | 90 | Yudanaka | onsen hist photo | A lantern-lit lane of nine small public baths. The first eight are for overnight guests; day visitors can use No. 9 only, 10:00–17:00. | 36.7345,138.4306
+Togakushi Shrine | shrine | 180 | Togakushi | nature hist | An avenue of ancient cedars, then a bowl of handmade soba. The upper shrine closes for winter, from early January to late April. {open 25 Apr..6 Jan} {by 14:00} | Togakushi Shrine
 
 @kiso | Kiso Valley | 木曽 | 35.5760,137.5950 | Chubu | alps | 1 | matsumoto nagoya | Two preserved post towns joined by an old walking road.
-Magome to Tsumago walk | nature | 180 | Old road | nature hist photo | About 8 km through forest and hamlets on the Nakasendō road. | 35.5510,137.5830
+Magome to Tsumago walk + | nature | 180 | Old road | nature hist photo | About 8 km through forest and hamlets on the Nakasendō road. | 35.5510,137.5830
 Tsumago | walk | 75 | Old road | hist photo | A post town with no cars and no overhead wires. | Tsumago-juku
 Magome | walk | 60 | Old road | hist photo food | A steep stone street with mountain views. | Magome-juku
 Narai | walk | 90 | Narai | hist shop | The longest post town, known for lacquerware. | Narai-juku
 
 @nagoya | Nagoya | 名古屋 | 35.1709,136.8815 | Chubu | osaka | 1 | kiso gifu | A big working city with its own proud, hearty food.
-Nagoya Castle | castle | 90 | City | hist | See the rebuilt palace and its gold screens. The main tower is closed. | Nagoya Castle
+Nagoya Castle + | castle | 90 | City | hist | See the rebuilt Honmaru Palace and its gold screens. The main keep has been closed since 2018. | Nagoya Castle
 Atsuta Shrine | shrine | 60 | City | hist nature | One of the most important shrines in Japan, deep in trees. | 35.1277,136.9087
-Toyota Commemorative Museum | museum | 120 | City | kids hist | Looms to cars, with live machines. Better than it sounds. | Toyota Commemorative Museum of Industry and Technology
+Toyota Commemorative Museum | museum | 120 | City | kids hist | Looms to cars, with live machines. Better than it sounds. {closed Mon} {by 15:00} | Toyota Commemorative Museum of Industry and Technology
 Ōsu shopping district | shop | 90 | City | shop food anime | A covered maze of street food, used clothes and games. | Ōsu Kannon
-Ghibli Park ! | fun | 300 | Outside town | anime kids | Full-size Ghibli buildings in a big park. Tickets are sold ahead. | Ghibli Park
+Ghibli Park ! | fun | 300 | Outside town | anime kids | Full-size Ghibli buildings in a big park. Tickets are sold ahead. {closed Tue} {by 13:00} {must for anime} | Ghibli Park
 Hitsumabushi dinner * | food | 75 | City | food | Grilled eel on rice, eaten three different ways. | 35.1700,136.9000
 
 @ise | Ise and Toba | 伊勢 | 34.4875,136.7093 | Kansai | temple | 1 | nagoya | Japan's most sacred shrine, pilgrim streets and pearl divers.
-Ise Grand Shrine, Inner Shrine | shrine | 120 | Ise | hist nature | Plain, ancient and rebuilt every 20 years. | Ise Grand Shrine
+Ise Grand Shrine, Inner Shrine + | shrine | 120 | Ise | hist nature | Plain, ancient and rebuilt every 20 years. | Ise Grand Shrine
 Okage Yokochō | food | 75 | Ise | food shop hist | An old-style street of snacks and sweets beside the shrine. | 34.4620,136.7230
 Meoto Iwa | view | 45 | Toba | photo nature | Two rocks in the sea joined by a thick rope. | Meoto Iwa
-Mikimoto Pearl Island | museum | 90 | Toba | hist shop | Pearl history, and shows by traditional women divers. | 34.4830,136.8450
+Mikimoto Pearl Island | museum | 90 | Toba | hist shop | Pearl history, and shows by traditional women divers. {open daily} {by 15:00} | 34.4830,136.8450
 
-@kyoto | Kyoto | 京都 | 35.0116,135.7681 | Kansai | kyoto | 4 | nara uji osaka himeji | The old capital: a thousand temples, gardens, tea and quiet lanes.
-Fushimi Inari Taisha | shrine | 120 | South Kyoto | hist photo nature | Thousands of red gates climbing a mountain. Go early or late. | Fushimi Inari-taisha
-Kiyomizu-dera | temple | 90 | Higashiyama and Gion | hist photo | A wooden stage high above the trees. | Kiyomizu-dera
+@kyoto | Kyoto | 京都 | 35.0116,135.7681 | Kansai | kyoto | 4 | nara+ uji osaka himeji | The old capital: a thousand temples, gardens, tea and quiet lanes.
+Fushimi Inari Taisha + | shrine | 120 | South Kyoto | hist photo nature | Thousands of red gates climbing a mountain. Go early or late. | Fushimi Inari-taisha
+Kiyomizu-dera + | temple | 90 | Higashiyama and Gion | hist photo | A wooden stage high above the trees. | Kiyomizu-dera
 Ninenzaka and Sannenzaka | walk | 60 | Higashiyama and Gion | hist shop photo | Stone-stepped lanes of old houses, sweets and pottery. | 34.9980,135.7808
-Gion * | walk | 60 | Higashiyama and Gion | hist night photo | Wooden teahouses at dusk. Please keep to the public streets. | Gion
+Gion *+ | walk | 60 | Higashiyama and Gion | hist night photo | Wooden teahouses at dusk. Please keep to the public streets. | Gion
 Yasaka Shrine and Maruyama Park | shrine | 45 | Higashiyama and Gion | hist nature | Lanterns and a famous weeping cherry tree. | Yasaka Shrine
-Arashiyama Bamboo Grove | nature | 45 | Arashiyama | nature photo | Best before 8 am, when it's still quiet. | 35.0170,135.6718
+Arashiyama Bamboo Grove + | nature | 45 | Arashiyama | nature photo | Best before 8 am, when it's still quiet. {early} | 35.0170,135.6718
 Tenryū-ji | temple | 60 | Arashiyama | hist nature | A Zen garden that borrows the mountains as its background. | Tenryū-ji
-Iwatayama Monkey Park | nature | 90 | Arashiyama | kids nature photo | A 20-minute climb to free-roaming monkeys and a city view. | Iwatayama Monkey Park
-Kinkaku-ji | temple | 60 | Northwest temples | hist photo | The Golden Pavilion, mirrored in its pond. | Kinkaku-ji
+Iwatayama Monkey Park | nature | 90 | Arashiyama | kids nature photo | A 20-minute climb to free-roaming monkeys and a city view. {by 15:00} | Iwatayama Monkey Park
+Kinkaku-ji + | temple | 60 | Northwest temples | hist photo | The Golden Pavilion, mirrored in its pond. | Kinkaku-ji
 Ryōan-ji | temple | 45 | Northwest temples | hist art | The best-known rock garden in Japan. Fifteen stones, never all visible. | Ryōan-ji
-Nijō Castle | castle | 90 | Central Kyoto | hist art | A shogun's palace with floors that chirp when you walk. | Nijō Castle
-Nishiki Market | food | 75 | Central Kyoto | food shop | Five blocks of pickles, tofu, skewers and knives. | Nishiki Market
+Nijō Castle | castle | 90 | Central Kyoto | hist art | A shogun's palace with floors that chirp when you walk. {2026-12-29..2026-12-31} {2027-12-29..2027-12-31} | Nijō Castle
+Nishiki Market | food | 75 | Central Kyoto | food shop | Five blocks of pickles, tofu, skewers and knives. {by 16:00} | Nishiki Market
 Ginkaku-ji | temple | 60 | Philosopher's Path | hist nature | The Silver Pavilion and its perfect cone of sand. | Ginkaku-ji
 Philosopher's Path | walk | 60 | Philosopher's Path | nature photo | A canal-side walk under cherry trees. | Philosopher's Walk
 Nanzen-ji | temple | 60 | Philosopher's Path | hist nature | A giant gate, and a brick aqueduct through the temple grounds. | Nanzen-ji
 Tea ceremony ! | food | 60 | Higashiyama and Gion | hist food | Learn what the bowl-turning means. Several places run it in English. | 34.9990,135.7780
 Pontochō * | food | 75 | Central Kyoto | food night | A very narrow lane of restaurants by the river. | Ponto-chō
-Kyoto International Manga Museum | museum | 90 | Central Kyoto | anime kids | Walls of manga you can take outside and read. | Kyoto International Manga Museum
+Kyoto International Manga Museum | museum | 90 | Central Kyoto | anime kids | Walls of manga you can take outside and read. {closed Wed} {2026-12-26..2027-01-06} {2027-01-25..2027-01-29} | Kyoto International Manga Museum
 Tōfuku-ji | temple | 60 | South Kyoto | nature hist | Moss-and-stone checkerboard gardens and great autumn colour. | Tōfuku-ji
 Sake breweries of Fushimi | food | 90 | South Kyoto | food hist | Canals, white storehouses and tastings. | 34.9290,135.7610
 
 @uji | Uji | 宇治 | 34.8897,135.8077 | Kansai | temple | 1 | kyoto nara | The home of green tea, between Kyoto and Nara.
-Byōdō-in | temple | 75 | Uji | hist photo | The phoenix hall on the back of the 10-yen coin. | Byōdō-in
+Byōdō-in + | temple | 75 | Uji | hist photo | The phoenix hall on the back of the 10-yen coin. | Byōdō-in
 Tea shops on Omotesandō | food | 60 | Uji | food shop | Matcha everything, from shops that are centuries old. | 34.8905,135.8070
-Nintendo Museum ! | museum | 180 | Uji | anime kids | Every console, plus games on giant controllers. Tickets are by advance draw. | 34.8957,135.7840
-@osaka | Osaka | 大阪 | 34.6937,135.5023 | Kansai | osaka | 2 | nara kobe himeji kyoto | Loud, friendly and always eating. Great nights out and easy day trips.
-Dōtonbori * | walk | 90 | Namba | food night photo | Giant crabs, neon, and takoyaki by the canal. | Dōtonbori
-Kuromon Market | food | 60 | Namba | food | Grilled seafood, fruit and skewers under one long roof. | 34.6655,135.5065
-Osaka Castle | castle | 90 | Osaka Castle | hist photo | Great walls and moats, with a museum inside the tower. | Osaka Castle
+Nintendo Museum ! | museum | 180 | Uji | anime kids | Every console, plus games on giant controllers. Tickets are by advance draw. {closed Tue} {by 15:00} | 34.8957,135.7840
+@osaka | Osaka | 大阪 | 34.6937,135.5023 | Kansai | osaka | 2 | nara+ kobe himeji kyoto | Loud, friendly and always eating. Great nights out and easy day trips.
+Dōtonbori *+ | walk | 90 | Namba | food night photo | Giant crabs, neon, and takoyaki by the canal. | Dōtonbori
+Kuromon Market | food | 60 | Namba | food | Grilled seafood, fruit and skewers under one long roof. {by 15:00} | 34.6655,135.5065
+Osaka Castle + | castle | 90 | Osaka Castle | hist photo | Great walls and moats, with a museum inside the tower. | Osaka Castle
 Shinsekai and Tsūtenkaku | food | 90 | Tennōji | food night photo | Retro streets and deep-fried skewers. Don't double dip. | Shinsekai
 Umeda Sky Building | view | 60 | Umeda | photo night | A floating garden between two towers. | Umeda Sky Building
 Osaka Aquarium Kaiyūkan | fun | 150 | Osaka Bay | kids nature | A whale shark in an enormous central tank. | Osaka Aquarium Kaiyukan
@@ -217,18 +234,18 @@ Universal Studios Japan ! | fun | 600 | Theme park day | kids anime | Super Nint
 Den Den Town | shop | 75 | Namba | anime shop | Osaka's answer to Akihabara. | Nipponbashi
 Shitennō-ji | temple | 60 | Tennōji | hist | One of the oldest temple sites in the country. | Shitennō-ji
 Sumiyoshi Taisha | shrine | 60 | Tennōji | hist photo | A steep red bridge and a very old style of shrine. | Sumiyoshi-taisha
-Osaka Museum of Housing and Living | museum | 75 | Umeda | hist kids | A full-size old Osaka street, indoors. | 34.7105,135.5115
+Osaka Museum of Housing and Living | museum | 75 | Umeda | hist kids | A full-size old Osaka street, indoors. {closed Tue} | 34.7105,135.5115
 Hōzenji Yokochō * | food | 60 | Namba | food night hist | A lantern-lit stone lane beside a moss-covered statue. | 34.6680,135.5026
 @nara | Nara | 奈良 | 34.6851,135.8048 | Kansai | nara | 1 | kyoto osaka uji | Japan's first lasting capital, where a thousand deer wander the park.
-Tōdai-ji | temple | 90 | Nara Park | hist photo kids | A colossal bronze Buddha in a colossal wooden hall. | Tōdai-ji
-Nara Park deer | nature | 60 | Nara Park | nature kids photo | They bow for crackers. Hold on to your map. | Nara Park
+Tōdai-ji + | temple | 90 | Nara Park | hist photo kids | A colossal bronze Buddha in a colossal wooden hall. | Tōdai-ji
+Nara Park deer + | nature | 60 | Nara Park | nature kids photo | They bow for crackers. Hold on to your map. | Nara Park
 Kasuga-taisha | shrine | 60 | Nara Park | hist nature photo | Thousands of lanterns along a forest path. | Kasuga-taisha
 Isuien Garden | garden | 45 | Nara Park | nature | A quiet pond garden with the temple roof as a backdrop. | Isuien Garden
 Naramachi | walk | 60 | Old town | hist shop food | Old merchant houses, now cafés and craft shops. | 34.6775,135.8300
 Hōryū-ji | temple | 150 | Outside town | hist | Some of the oldest wooden buildings on earth. | Hōryū-ji
 
 @kobe | Kobe | 神戸 | 34.6901,135.1956 | Kansai | harbour | 1 | himeji osaka arima | A handsome harbour city between the mountains and the sea.
-Kobe beef lunch | food | 75 | Harbour | food | Lunch sets cost much less than dinner. | 34.6935,135.1920
+Kobe beef lunch | food | 75 | Harbour | food | Lunch sets cost much less than dinner. {by 14:00} | 34.6935,135.1920
 Nunobiki Falls and Herb Gardens | nature | 120 | Hills | nature photo | A ropeway, a garden and a waterfall just behind the main station. | Nunobiki Falls
 Kitano | walk | 75 | Hills | hist photo | Hillside houses built by foreign merchants. | Kitano-chō
 Nada sake breweries | food | 120 | East side | food hist | Old breweries with free museums and tastings. | 34.7130,135.2600
@@ -236,135 +253,143 @@ Kobe harbour and Port Tower * | view | 60 | Harbour | night photo | The red towe
 Arima Onsen | onsen | 150 | Arima | onsen hist | One of Japan's oldest hot spring towns, over the mountain. | Arima Onsen
 
 @himeji | Himeji | 姫路 | 34.8394,134.6939 | Kansai | osaka | 1 | kobe osaka okayama | Home of the finest original castle in Japan.
-Himeji Castle | castle | 120 | Town | hist photo | The White Heron: huge, original and dazzling. | Himeji Castle
+Himeji Castle + | castle | 120 | Town | hist photo | The White Heron: huge, original and dazzling. There is some scaffolding near the keep until about late July 2027. {2026-12-29..2026-12-30} {2027-12-29..2027-12-30} | Himeji Castle
 Kōko-en | garden | 60 | Town | nature photo | Nine walled gardens next to the castle. | Kōko-en
-Engyō-ji on Mt Shosha | temple | 180 | Mountain | hist nature photo | A mossy mountain monastery reached by ropeway. Check that the ropeway is running before you go. | Engyō-ji
+Engyō-ji on Mt Shosha | temple | 180 | Mountain | hist nature photo | A mossy mountain monastery above the town. The ropeway is closed from 5 February to 28 October 2027, and without it the way up is a steep hike. {2027-02-05..2027-10-28} | Engyō-ji
 
 @koyasan | Mt Kōya | 高野山 | 34.2125,135.5862 | Kansai | temple | 1 | osaka | A mountaintop monastery town where you can sleep in a temple.
-Okunoin cemetery | temple | 120 | Mt Kōya | hist nature photo | Two kilometres of mossy graves under giant cedars. | Okunoin Cemetery
+Okunoin cemetery + | temple | 120 | Mt Kōya | hist nature photo | Two kilometres of mossy graves under giant cedars. | Okunoin Cemetery
 Danjō Garan | temple | 60 | Mt Kōya | hist photo | The bright red pagoda at the heart of the complex. | 34.2130,135.5805
 Kongōbu-ji | temple | 60 | Mt Kōya | hist art | The head temple, with a vast rock garden. | Kongōbu-ji
 Temple stay and dinner ! | food | 120 | Mt Kōya | hist food | Vegetarian monks' cooking and morning prayers. | 34.2140,135.5870
 
 @kinosaki | Kinosaki Onsen | 城崎温泉 | 35.6255,134.8110 | Kansai | onsen | 1 | himeji | A willow-lined hot spring town where everyone strolls in a cotton robe.
-The public baths * | onsen | 150 | Town | onsen night photo | Walk from bath to bath in your yukata and wooden sandals. Six of the famous seven are open. | 35.6262,134.8100
+The public baths *+ | onsen | 150 | Town | onsen night photo | Walk from bath to bath in your yukata and wooden sandals. Six of the famous seven are open. | 35.6262,134.8100
 Onsen-ji and the ropeway | temple | 90 | Town | hist nature photo | A temple halfway up the hill and a view to the sea. | 35.6275,134.8040
-Snow crab dinner * | food | 90 | Town | food | The local winter treat, roughly November to March. | 35.6260,134.8120
+Snow crab dinner * | food | 90 | Town | food | The local winter treat, roughly November to March. {open 6 Nov..31 Mar} | 35.6260,134.8120
 Genbudō caves | nature | 75 | Outside town | nature | Strange six-sided basalt columns. | 35.5884,134.8048
 @kumano | Kumano Kodō | 熊野古道 | 33.8400,135.7730 | Kansai | temple | 2 | ise | Ancient pilgrim trails through deep forest, with a hot spring at the end.
-Kumano Hongū Taisha | shrine | 75 | Hongū | hist nature | The goal of the pilgrimage, and an enormous torii gate nearby. | Kumano Hongū Taisha
+Kumano Hongū Taisha + | shrine | 75 | Hongū | hist nature | The goal of the pilgrimage, and an enormous torii gate nearby. | Kumano Hongū Taisha
 Hosshinmon-ōji to Hongū walk | nature | 180 | Hongū | nature hist | The easiest lovely stretch, about 7 km and mostly downhill. | 33.8617,135.7206
 Yunomine Onsen | onsen | 90 | Hongū | onsen hist | A tiny old village with a bath in a hut over a stream. | Yunomine Onsen
-Nachi Falls | nature | 120 | Nachi | nature photo hist | Japan's tallest single-drop waterfall, behind a red pagoda. | Nachi Falls
+Nachi Falls + | nature | 120 | Nachi | nature photo hist | Japan's tallest single-drop waterfall, behind a red pagoda. | Nachi Falls
 
 @okayama | Okayama and Kurashiki | 岡山 | 34.6618,133.9350 | Chugoku | osaka | 1 | naoshima himeji | A great garden, a black castle and a canal town of white storehouses.
-Kōraku-en | garden | 90 | Okayama | nature photo | One of the three great gardens of Japan. | Kōraku-en
+Kōraku-en + | garden | 90 | Okayama | nature photo | One of the three great gardens of Japan. | Kōraku-en
 Okayama Castle | castle | 60 | Okayama | hist | The black "Crow Castle", just over the bridge. | Okayama Castle
-Kurashiki Bikan Quarter | walk | 120 | Kurashiki | hist shop photo | Willows, a canal and old rice storehouses. | 34.5960,133.7717
-Ohara Museum of Art | art | 75 | Kurashiki | art | El Greco and Monet in a Greek temple by the canal. | Ohara Museum of Art
+Kurashiki Bikan Quarter + | walk | 120 | Kurashiki | hist shop photo | Willows, a canal and old rice storehouses. | 34.5960,133.7717
+Ohara Museum of Art | art | 75 | Kurashiki | art | El Greco and Monet in a Greek temple by the canal. {closed Mon} {by 14:30} | Ohara Museum of Art
 
 @naoshima | Naoshima | 直島 | 34.4600,133.9950 | Shikoku | artisland | 1 | okayama takamatsu | A small island given over to modern art, buildings and sea views.
-Chichu Art Museum ! | art | 90 | South side | art | Monet and James Turrell, mostly underground. Timed tickets. Closed 12 January to 19 March 2027. {2027-01-12..2027-03-19} | Chichu Art Museum
-Benesse House Museum | art | 75 | South side | art photo | Art inside, on the beach and along the cliffs. | 34.4462,133.9920
-Art House Project | art | 90 | Honmura | art hist | Old village houses turned into artworks. | 34.4595,133.9965
-Red Pumpkin at Miyanoura port | art | 20 | Port | art photo kids | Yayoi Kusama's pumpkin, the first thing you see. | 34.4562,133.9745
+Chichu Art Museum !+ | art | 90 | South side | art | Monet and James Turrell, mostly underground. Timed tickets. Closed 12 January to 19 March 2027. {2027-01-12..2027-03-19} {closed Mon} | Chichu Art Museum
+Benesse House Museum | art | 75 | South side | art photo | Art inside, on the beach and along the cliffs. {open daily} {by 19:00} | 34.4462,133.9920
+Art House Project + | art | 90 | Honmura | art hist | Old village houses turned into artworks. {closed Mon} {by 15:00} | 34.4595,133.9965
+Red Pumpkin at Miyanoura port | art | 20 | Port | art photo kids | Yayoi Kusama's pumpkin, the first thing you see. {open daily} {by 18:00} | 34.4562,133.9745
 Cycle around the island | walk | 120 | Port | nature photo | Rent an electric bike at the port. The hills are real. | 34.4565,133.9755
+Naoshima New Museum of Art | art | 75 | Honmura | art | Tadao Ando's newest museum on the island, showing artists from across Asia. {closed Mon} {by 15:30} | 34.4579,133.9987
 
 @onomichi | Onomichi | 尾道 | 34.4090,133.2050 | Chugoku | island | 1 | hiroshima okayama | A hillside port of temples and cats, and the start of a famous bike ride.
-Temple Walk and Cat Alley | walk | 120 | Town | hist photo | Steep lanes linking 25 temples, with many cats. | Senkō-ji (Onomichi)
-Shimanami Kaidō cycling | nature | 300 | Islands | nature photo | Ride over the sea from island to island. Do as little or as much as you like. | 34.3950,133.1850
+Temple Walk and Cat Alley + | walk | 120 | Town | hist photo | Steep lanes linking 25 temples, with many cats. | Senkō-ji (Onomichi)
+Shimanami Kaidō cycling + | nature | 300 | Islands | nature photo | Ride over the sea from island to island. Do as little or as much as you like. | 34.3950,133.1850
 Onomichi ramen | food | 45 | Town | food | Soy broth, flat noodles, and usually a queue. | 34.4075,133.2010
 Kōsan-ji on Ikuchijima | temple | 120 | Islands | art hist photo | A colourful temple with a hill of white marble. | Kōsan-ji
 
-@hiroshima | Hiroshima | 広島 | 34.3853,132.4553 | Chugoku | harbour | 2 | miyajima onomichi iwakuni | A warm, green river city with an important story to tell.
-Peace Memorial Park and Atomic Bomb Dome | walk | 75 | Peace Park | hist | A quiet park around the ruin that was left standing. | Hiroshima Peace Memorial
-Peace Memorial Museum | museum | 120 | Peace Park | hist | Hard, and worth it. Consider how much to show young children. | Hiroshima Peace Memorial Museum
+@hiroshima | Hiroshima | 広島 | 34.3853,132.4553 | Chugoku | harbour | 2 | miyajima+ onomichi iwakuni | A warm, green river city with an important story to tell.
+Peace Memorial Park and Atomic Bomb Dome + | walk | 75 | Peace Park | hist | A quiet park around the ruin that was left standing. | Hiroshima Peace Memorial
+Peace Memorial Museum + | museum | 120 | Peace Park | hist | Hard, and worth it. Consider how much to show young children. {open daily} | Hiroshima Peace Memorial Museum
 Okonomiyaki dinner * | food | 60 | Centre | food night | Hiroshima's is layered with noodles and cooked in front of you. | 34.3915,132.4625
 Shukkei-en | garden | 60 | Centre | nature | A miniature landscape around a pond. | Shukkei-en
-Hiroshima Castle | castle | 60 | Centre | hist | Moats and rebuilt gates in a large park. The tower itself has been closed since March 2026, so you see it from outside. | Hiroshima Castle
-Mazda Museum ! | museum | 90 | Outside town | kids hist | A factory tour of the local car maker. Book ahead. Closed 8 to 26 February 2027. {2027-02-08..2027-02-26} | 34.3770,132.5060
+Hiroshima Castle | castle | 60 | Centre | hist | Moats and rebuilt gates in a large park. The keep closed in March 2026, but the grounds and the restored Ninomaru buildings are open. | Hiroshima Castle
+Mazda Museum ! | museum | 90 | Outside town | kids hist | A factory tour of the local car maker, mostly on weekdays. Closed 8 to 26 February 2027 and around New Year. {2026-12-26..2027-01-05} {2027-02-08..2027-02-26} {closed Sat Sun} | 34.3770,132.5060
 @miyajima | Miyajima | 宮島 | 34.2960,132.3198 | Chugoku | miyajima | 1 | hiroshima | The island of the floating torii gate, with deer and a holy mountain.
-Itsukushima Shrine and torii | shrine | 90 | Shore | hist photo | Built over the sea. Check the tide times: high to see it float, low to walk out. | 34.2959,132.3199
-Mt Misen | nature | 150 | Mountain | nature photo | Ropeway, then a 30-minute climb to island views. | Mount Misen
+Itsukushima Shrine and torii + | shrine | 90 | Shore | hist photo | Built over the sea. Check the tide times: high to see it float, low to walk out. | 34.2959,132.3199
+Mt Misen | nature | 150 | Mountain | nature photo | Ropeway, then a 30-minute climb to island views. The ropeway is closed 18 January to 1 March 2027. {2027-01-18..2027-03-01} | Mount Misen
 Daishō-in | temple | 60 | Shore | hist photo | Hundreds of small statues wearing knitted hats. | Daishō-in
 Omotesandō oysters and maple cakes | food | 60 | Shore | food | Grilled oysters, and maple-leaf cakes hot from the iron. | 34.2990,132.3225
 
 @matsue | Matsue and Izumo | 松江 | 35.4681,133.0487 | Chugoku | osaka | 2 | okayama | The quiet other coast: an original castle, sunsets and a very old shrine.
-Matsue Castle | castle | 90 | Matsue | hist photo | One of twelve original castles, with moat boats around it. | Matsue Castle
-Izumo Taisha | shrine | 120 | Izumo | hist | One of the oldest shrines, known for finding people a match. | Izumo-taisha
-Adachi Museum of Art | art | 120 | Outside town | art nature photo | The garden is seen through windows, like a living painting. | Adachi Museum of Art
+Matsue Castle + | castle | 90 | Matsue | hist photo | One of twelve original castles, with moat boats around it. | Matsue Castle
+Izumo Taisha + | shrine | 120 | Izumo | hist | One of the oldest shrines, known for finding people a match. | Izumo-taisha
+Adachi Museum of Art | art | 120 | Outside town | art nature photo | The garden is seen through windows, like a living painting. {open daily} {by 15:00} | Adachi Museum of Art
 Lake Shinji sunset * | view | 45 | Matsue | photo nature | A famous sunset, with one small island in it. | Lake Shinji
 
-@takamatsu | Takamatsu | 高松 | 34.3428,134.0466 | Shikoku | gardens | 1 | naoshima | A sunny port with one of Japan's loveliest gardens and serious noodles.
-Ritsurin Garden | garden | 120 | City | nature photo hist | Ponds, bridges and a thousand shaped pines. | Ritsurin Garden
-Udon lunch | food | 45 | City | food | Self-service, very cheap and very good. | 34.3425,134.0500
+@takamatsu | Takamatsu | 高松 | 34.3428,134.0466 | Shikoku | gardens | 1 | naoshima+ | A sunny port with one of Japan's loveliest gardens and serious noodles.
+Ritsurin Garden + | garden | 120 | City | nature photo hist | Ponds, bridges and a thousand shaped pines. | Ritsurin Garden
+Udon lunch | food | 45 | City | food | Self-service, very cheap and very good. {by 14:00} | 34.3425,134.0500
 Kotohira-gū | shrine | 180 | Kotohira | hist nature | 785 steps to the main shrine of the sea god. | Kotohira-gū
-Shikoku Mura | museum | 90 | Yashima | hist nature | Old farmhouses and a vine bridge on a wooded hill. | Shikoku Mura
+Shikoku Mura | museum | 90 | Yashima | hist nature | Old farmhouses and a vine bridge on a wooded hill. {closed Tue} {by 15:00} | Shikoku Mura
 
 @matsuyama | Matsuyama | 松山 | 33.8392,132.7657 | Shikoku | onsen | 1 | onomichi | A castle on a hill, orange trams and one of the oldest hot springs in Japan.
-Dōgo Onsen Honkan | onsen | 90 | Dōgo | onsen hist photo | A grand wooden bathhouse from 1894. | Dōgo Onsen
-Matsuyama Castle | castle | 90 | City | hist photo | An original hilltop castle. Take the chairlift up. | Matsuyama Castle (Iyo)
+Dōgo Onsen Honkan + | onsen | 90 | Dōgo | onsen hist photo | A grand wooden bathhouse from 1894. | Dōgo Onsen
+Matsuyama Castle + | castle | 90 | City | hist photo | An original hilltop castle. Take the chairlift up. | Matsuyama Castle (Iyo)
 Ishite-ji | temple | 60 | Dōgo | hist | A pilgrim temple with a strange long tunnel. | Ishite-ji
 Dōgo arcade and tram | shop | 60 | Dōgo | shop food | Orange-flavoured everything beside the baths. | 33.8505,132.7850
 
 @fukuoka | Fukuoka | 福岡 | 33.5902,130.4017 | Kyushu | yatai | 2 | dazaifu nagasaki kumamoto beppu | A sunny, easy city famous for late-night street food and ramen.
-Yatai food stalls * | food | 90 | Nakasu and Tenjin | food night photo | Pull up a stool at a street stall by the river. | 33.5906,130.4070
+Yatai food stalls *+ | food | 90 | Nakasu and Tenjin | food night photo | Pull up a stool at a street stall by the river. | 33.5906,130.4070
 Hakata ramen | food | 45 | Hakata | food | The original rich pork-bone bowl. | 33.5900,130.4100
-Dazaifu Tenmangū | shrine | 120 | Dazaifu | hist nature | The shrine of learning, with plum trees and grilled rice cakes. | Dazaifu Tenmangū
+Dazaifu Tenmangū + | shrine | 120 | Dazaifu | hist nature | The shrine of learning, with plum trees and grilled rice cakes. | Dazaifu Tenmangū
 Kushida Shrine and old Hakata | shrine | 60 | Hakata | hist | The heart of the July festival, with a giant float on show. | Kushida Shrine (Fukuoka)
 Ōhori Park | garden | 60 | West side | nature art | A lake walk beside castle ruins and an art museum. | Ōhori Park
 Canal City | shop | 60 | Hakata | shop kids | A mall with a canal, fountains and a ramen floor. | Canal City Hakata
 Nokonoshima Island Park | nature | 180 | West side | nature photo kids | Flower fields a short ferry ride away. | 33.6350,130.3000
+Itoshima coast | view | 180 | Itoshima | nature photo | A white gate in the sea in front of two roped rocks, about an hour away by bus. Lovely near sunset. | 33.6402,130.1967
+Fukuoka Tower | view | 60 | West side | photo night | A mirrored tower by the beach, with the whole bay below. | 33.5933,130.3515
 
 @nagasaki | Nagasaki | 長崎 | 32.7503,129.8777 | Kyushu | harbour | 2 | fukuoka | A steep, beautiful harbour with Dutch, Chinese and Christian history.
-Nagasaki Peace Park and Museum | museum | 120 | Peace Park | hist | A moving museum and a hillside park. | Nagasaki Atomic Bomb Museum
+Nagasaki Peace Park and Museum + | museum | 120 | Peace Park | hist | A moving museum and a hillside park. Some of the museum's rooms are closed until the end of March 2027. {open daily} | Nagasaki Atomic Bomb Museum
 Glover Garden | garden | 75 | South side | hist photo | Merchants' houses with harbour views. | Glover Garden
-Dejima | museum | 75 | Centre | hist | The tiny island that was once Japan's only door to Europe. | Dejima
-Mt Inasa * | view | 75 | Centre | night photo | A three-sided bowl of city lights. | Mount Inasa
+Dejima | museum | 75 | Centre | hist | The tiny island that was once Japan's only door to Europe. {open daily} | Dejima
+Mt Inasa *+ | view | 75 | Centre | night photo | A three-sided bowl of city lights. | Mount Inasa
 Nagasaki Chinatown | food | 60 | Centre | food | Champon noodles were invented in this city. | Nagasaki Shinchi Chinatown
-Gunkanjima boat tour ! | view | 180 | South side | hist photo | An abandoned island city. Landing depends on the sea. | Hashima Island
+Gunkanjima boat tour ! | view | 180 | South side | hist photo | An abandoned island city. Whether you can land depends on the sea that day. | Hashima Island
 
 @kumamoto | Kumamoto and Aso | 熊本 | 32.8031,130.7079 | Kyushu | osaka | 2 | fukuoka takachiho | A mighty castle, and one of the world's largest volcanic craters.
-Kumamoto Castle | castle | 90 | Kumamoto | hist photo | Vast curved walls, still being repaired after earthquakes. Some areas may be closed. | Kumamoto Castle
+Kumamoto Castle + | castle | 90 | Kumamoto | hist photo | Vast curved walls, still being repaired after earthquakes. Some areas may be closed. | Kumamoto Castle
 Suizen-ji Jōju-en | garden | 60 | Kumamoto | nature | A garden with its own miniature Mt Fuji. | Suizen-ji Jōju-en
-Mt Aso and Kusasenri | nature | 240 | Aso | nature photo | Grasslands, horses and a smoking volcano. The crater is often closed, so check that day. | Mount Aso
+Mt Aso and Kusasenri + | nature | 240 | Aso | nature photo | Grasslands, horses and a smoking volcano. The crater is often closed, so check that day. | Mount Aso
 Kurokawa Onsen | onsen | 180 | Aso | onsen nature photo | A small wooded village of outdoor baths. | 33.0775,131.1420
 @beppu | Beppu and Yufuin | 別府 | 33.2846,131.4914 | Kyushu | onsen | 2 | fukuoka kumamoto | Steam rises from the streets. Come here to soak.
-Hells of Beppu | nature | 120 | Kannawa | nature photo kids | Boiling pools in bright blue, red and white. For looking, not bathing. | Hells of Beppu
+Hells of Beppu + | nature | 120 | Kannawa | nature photo kids | Boiling pools in bright blue, red and white. For looking, not bathing. | Hells of Beppu
 Hot sand bath | onsen | 60 | Beppu | onsen | Get buried up to your neck in warm sand. | 33.2774,131.5060
-Steam-cooked lunch | food | 60 | Kannawa | food | Cook your own basket over the hot spring steam. | 33.3155,131.4770
-Yufuin village | walk | 150 | Yufuin | shop food nature | Cafés, galleries and a misty lake below a twin-peaked mountain. | 33.2650,131.3650
+Steam-cooked lunch | food | 60 | Kannawa | food | Cook your own basket over the hot spring steam. {by 14:00} | 33.3155,131.4770
+Yufuin village + | walk | 150 | Yufuin | shop food nature | Cafés, galleries and a misty lake below a twin-peaked mountain. | 33.2650,131.3650
 Takasakiyama monkeys | nature | 90 | Beppu | kids nature | Hundreds of wild monkeys near the sea. | 33.2585,131.5320
 @takachiho | Takachiho | 高千穂 | 32.7117,131.3078 | Kyushu | alps | 1 | kumamoto | A narrow gorge and the birthplace of Japan's oldest stories.
-Takachiho Gorge | nature | 120 | Town | nature photo | Row a small boat beside a waterfall between rock walls. | Takachiho, Miyazaki
+Takachiho Gorge + | nature | 120 | Town | nature photo | Row a small boat beside a waterfall between rock walls. {by 15:00} | Takachiho, Miyazaki
 Takachiho Shrine and night dance * | shrine | 90 | Town | hist night | One hour of sacred masked dance, most evenings. | 32.7065,131.3020
 Amano Iwato Shrine | shrine | 90 | Outside town | hist nature | A riverside cave where the sun goddess hid. | Amanoiwato Shrine
 
 @kagoshima | Kagoshima | 鹿児島 | 31.5966,130.5571 | Kyushu | volcano | 2 | yakushima kumamoto | A palm-lined city facing an active volcano across the bay.
-Sakurajima | nature | 180 | Volcano | nature photo | A 15-minute ferry to lava fields and a hot foot bath. | Sakurajima
-Sengan-en | garden | 120 | North side | hist nature photo | A lord's garden with the volcano as its backdrop. | Sengan-en
+Sakurajima + | nature | 180 | Volcano | nature photo | A 15-minute ferry to lava fields and a hot foot bath. | Sakurajima
+Sengan-en + | garden | 120 | North side | hist nature photo | A lord's garden with the volcano as its backdrop. | Sengan-en
 Black pork and shōchū dinner * | food | 75 | City | food night | The two things the city is proudest of. | 31.5915,130.5550
 Ibusuki sand baths | onsen | 210 | Ibusuki | onsen | Naturally heated beach sand, about an hour south by train. | Ibusuki, Kagoshima
 Shiroyama lookout | view | 45 | City | photo hist | The best view of the bay and Sakurajima. | 31.5970,130.5500
 
 @yakushima | Yakushima | 屋久島 | 30.3440,130.5130 | Kyushu | forest | 2 | kagoshima | A wet, wild island of thousand-year-old cedars.
-Shiratani Unsuikyō | nature | 240 | Forest | nature photo anime | The mossy forest that inspired Princess Mononoke. | 30.3795,130.5740
-Jōmon Sugi hike | nature | 600 | Forest | nature | A very long day to an enormous, ancient cedar. Go with a guide. | Jōmon Sugi
+Shiratani Unsuikyō + | nature | 240 | Forest | nature photo anime | The mossy forest that inspired Princess Mononoke. | 30.3795,130.5740
+Jōmon Sugi hike | nature | 600 | Forest | nature | A very long day to an enormous, ancient cedar. Go with a guide. The trailhead bus runs from March to November. {open 1 Mar..30 Nov} | Jōmon Sugi
 Ōko Falls | nature | 60 | Coast | nature photo | An 88-metre waterfall you can walk right up to. | 30.2996,130.4135
 Nagata Inakahama beach | nature | 90 | Coast | nature kids | Golden sand where sea turtles nest in early summer. | 30.4074,130.4336
 
 @naha | Okinawa main island | 沖縄 | 26.2124,127.6809 | Okinawa | beach | 3 | ishigaki | Warm sea, its own old kingdom, and a slower pace.
-Shuri Castle ! | castle | 90 | Naha | hist photo | The red palace of the Ryūkyū kings. The main hall reopened in November 2026 after a fire, and going inside needs a timed ticket. | Shuri Castle
-Kokusai Street and Makishi Market | food | 90 | Naha | food shop night | Pick a fish downstairs, have it cooked upstairs. | 26.2148,127.6877
-Churaumi Aquarium | fun | 180 | North | kids nature | Whale sharks and manta rays in one of the world's great tanks. | Okinawa Churaumi Aquarium
-Kouri Island beach | nature | 120 | North | nature photo | A long bridge over impossibly blue water. | 26.7000,128.0190
+Shuri Castle !+ | castle | 90 | Naha | hist photo | The red palace of the Ryūkyū kings. The main hall reopened on 23 November 2026, and going inside needs a timed ticket. | Shuri Castle
+Kokusai Street and Makishi Market | food | 90 | Naha | food shop night | Pick a fish downstairs, have it cooked upstairs. {by 18:00} | 26.2148,127.6877
+Churaumi Aquarium + | fun | 180 | North | kids nature | Whale sharks and manta rays in one of the world's great tanks. {by 15:00} | Okinawa Churaumi Aquarium
+Kouri Island beach | nature | 120 | North | nature photo | A long bridge over impossibly blue water. {open 1 Mar..31 Oct} | 26.7000,128.0190
 Cape Manzamo | view | 40 | Central coast | photo nature | A cliff shaped like an elephant's trunk. | 26.5050,127.8500
 Snorkel the Blue Cave ! | nature | 150 | Central coast | nature kids | A glowing sea cave. Go with a guide. | 26.4440,127.7720
 Tsuboya pottery street | shop | 60 | Naha | shop art hist | Workshops and cafés on a quiet stone lane. | 26.2125,127.6925
 Sefa-utaki | shrine | 75 | South | hist nature | The kingdom's most sacred place, in the forest by the sea. | 26.1732,127.8275
+Okinawa World and Gyokusendō cave | nature | 150 | South | nature kids hist | A long limestone cave full of stalactites, under a village of old crafts. {by 15:30} | 26.1398,127.7490
+American Village | shop | 90 | Central coast | shop food kids | Shops, cafés and a sunset beach in one bright seaside district. | 26.3165,127.7574
+Whale watching ! | nature | 210 | Naha | nature kids | Humpback whales spend the winter here. Boats go out from about January to March. {open 10 Jan..31 Mar} {by 13:00} | 26.2150,127.6700
 @ishigaki | Ishigaki and Taketomi | 石垣 | 24.3448,124.1572 | Okinawa | beach | 3 | naha | Coral islands closer to Taiwan than Tokyo.
-Kabira Bay | view | 75 | Ishigaki | nature photo kids | Glass-bottom boats over coral. Too much current for swimming. | Kabira Bay
-Taketomi Island | walk | 210 | Taketomi | hist photo nature | Red roofs, sand streets and water buffalo carts, 15 minutes by ferry. | Taketomi Island
+Kabira Bay + | view | 75 | Ishigaki | nature photo kids | Glass-bottom boats over coral. Too much current for swimming. {by 16:00} | Kabira Bay
+Taketomi Island + | walk | 210 | Taketomi | hist photo nature | Red roofs, sand streets and water buffalo carts, 15 minutes by ferry. {by 13:30} | Taketomi Island
 Snorkel or dive with mantas ! | nature | 240 | Ishigaki | nature | Best from late spring to autumn. | 24.4650,124.1000
 Iriomote jungle trip ! | nature | 420 | Iriomote | nature | Mangrove kayaking and waterfalls on a wild island. | Iriomote
-Yonehara Beach | nature | 120 | Ishigaki | nature kids | Snorkel straight from the sand. Check conditions first. | 24.4500,124.1850
+Yonehara Beach | nature | 120 | Ishigaki | nature kids | Snorkel straight from the sand. Check conditions first. {open 1 Mar..31 Oct} | 24.4500,124.1850
+Ishigaki Island Limestone Cave | nature | 60 | Ishigaki | nature kids | An easy walk through a coral cave, and a good plan for a wet day. {by 17:00} | 24.3617,124.1542
+Yaima Village | museum | 75 | Ishigaki | hist kids | Old island houses above the bay, with a garden of small monkeys. {open daily} {by 15:30} | 24.4039,124.1447

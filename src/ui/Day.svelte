@@ -10,7 +10,7 @@
   let adding = $state(false), find = $state("");
   let d = $derived(trip.days[i]), p = $derived(findPlace(trip, d.p));
   let stay = $derived(trip.stays.find((s) => i >= s.in && i < s.in + s.n));
-  let ideas = $derived(adding ? ideasFor(trip, d.p).filter((t) => !find.trim() || (t.t + t.d + KINDS[t.k]).toLowerCase().includes(find.trim().toLowerCase())) : []);
+  let ideas = $derived(adding ? ideasFor(trip, d.p, i).filter((t) => !find.trim() || (t.t + t.d + KINDS[t.k]).toLowerCase().includes(find.trim().toLowerCase())) : []);
   let whole = $derived(mapsDay(trip, d));
 
   const touch = () => { trip.days[i].mine = 1; };
@@ -91,7 +91,7 @@
     {#if ideas.length || find}
       <h3>Ideas in {p.name}</h3>
       <label><span class="sr">Search ideas</span><input type="search" bind:value={find} placeholder="Search these ideas" /></label>
-      <ul class="ideas">{#each ideas as t (t.t)}<li><div><b>{t.t}</b><p class="small">{t.d}</p><span class="small muted">{t.a}</span></div><button class="btn sm" onclick={() => add(t)} aria-label="Add {t.t}">Add</button></li>{:else}<li>No match. Write your own above.</li>{/each}</ul>
+      <ul class="ideas">{#each ideas as t (t.t)}<li><div><b>{t.t}</b><p class="small">{t.d}</p><span class="small muted">{t.a}</span>{#if t.no}<p class="small"><b>{t.no}</b></p>{/if}</div><button class="btn sm" onclick={() => add(t)} aria-label="Add {t.t}">Add</button></li>{:else}<li>No match. Write your own above.</li>{/each}</ul>
     {/if}
   </Sheet>
 {/if}
